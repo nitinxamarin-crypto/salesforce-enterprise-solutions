@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>SHSR-RPL-B01 Picked Up</label>
+    <protected>false</protected>
+    <values><field>Lookup_Reference__c</field><value xsi:type="xsd:string">SHSR-RPL-B01</value></values>
+    <values><field>Carrier_Name__c</field><value xsi:type="xsd:string">ApexParcel Express (Simulated)</value></values>
+    <values><field>Tracking_Number__c</field><value xsi:type="xsd:string">APX-SHSR-9002</value></values>
+    <values><field>Carrier_Status__c</field><value xsi:type="xsd:string">Picked Up</value></values>
+    <values><field>Last_Update_Utc__c</field><value xsi:type="xsd:string">2026-12-17T14:05:00Z</value></values>
+    <values><field>Estimated_Delivery_Date__c</field><value xsi:type="xsd:date">2026-12-19</value></values>
+    <values><field>Last_Location__c</field><value xsi:type="xsd:string">Columbus Origin Facility, OH</value></values>
+    <values><field>Simulated_Outcome__c</field><value xsi:type="xsd:string">SUCCESS</value></values>
+    <values><field>Status_Note__c</field><value xsi:type="xsd:string">Origin carrier pickup scan confirmed by driver.</value></values>
+</CustomMetadata>

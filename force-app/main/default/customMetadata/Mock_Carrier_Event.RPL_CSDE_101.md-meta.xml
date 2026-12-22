@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>RPL-CSDE-101 In Transit</label>
+    <protected>false</protected>
+    <values><field>Lookup_Reference__c</field><value xsi:type="xsd:string">RPL-CSDE-101</value></values>
+    <values><field>Carrier_Name__c</field><value xsi:type="xsd:string">ApexParcel Express (Simulated)</value></values>
+    <values><field>Tracking_Number__c</field><value xsi:type="xsd:string">APX-8841-1001</value></values>
+    <values><field>Carrier_Status__c</field><value xsi:type="xsd:string">In Transit</value></values>
+    <values><field>Last_Update_Utc__c</field><value xsi:type="xsd:string">2026-12-17T08:15:00Z</value></values>
+    <values><field>Estimated_Delivery_Date__c</field><value xsi:type="xsd:date">2026-12-19</value></values>
+    <values><field>Last_Location__c</field><value xsi:type="xsd:string">Memphis Regional Sort Hub, TN</value></values>
+    <values><field>Simulated_Outcome__c</field><value xsi:type="xsd:string">SUCCESS</value></values>
+    <values><field>Status_Note__c</field><value xsi:type="xsd:string">Departed regional hub; on schedule for estimated delivery.</value></values>
+</CustomMetadata>

@@ -1,0 +1,63 @@
+{
+  "required": [],
+  "unevaluatedProperties": false,
+  "properties": {
+    "entityType": {
+      "title": "Entity Type",
+      "description": "Primary entity: Case, ReturnOrder, Order, Asset, Account, or Contact.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "publicReferences": {
+      "title": "Authorized Public References",
+      "description": "Comma-separated or JSON array of ordered public references returned by QueryServiceRecords.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "displayFields": {
+      "title": "Display Fields",
+      "description": "Comma-separated list of approved field API names to show.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "includeCarrierStatus": {
+      "title": "Include Carrier Status",
+      "description": "Set true ONLY when combining Salesforce records with live carrier status.",
+      "lightning:type": "lightning__booleanType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "includeTimeline": {
+      "title": "Include Timeline",
+      "description": "Set true to display verified dated timeline events.",
+      "lightning:type": "lightning__booleanType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "heading": {
+      "title": "Heading",
+      "description": "Short plain-text heading.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "clarificationPrompt": {
+      "title": "Clarification Prompt",
+      "description": "Optional clarifying question if the request is ambiguous.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "clarificationOptions": {
+      "title": "Clarification Options",
+      "description": "Optional comma-separated human-readable choices.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

@@ -1,0 +1,21 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "entityName" : {
+      "title" : "Entity Name",
+      "description" : "Object API name (e.g., Opportunity, Case, Account, Contact, Lead, Order, Product2, or any custom object)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "operationName" : {
+      "title" : "Operation Name",
+      "description" : "Optional external operation name",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

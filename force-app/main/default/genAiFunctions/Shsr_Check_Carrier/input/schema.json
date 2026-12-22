@@ -1,0 +1,21 @@
+{
+  "required": ["recordIdOrRef"],
+  "unevaluatedProperties": false,
+  "properties": {
+    "recordIdOrRef": {
+      "title": "Record ID or Reference",
+      "description": "Authorized Case ID, CaseNumber, ReturnOrderNumber, or OrderNumber.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "audience": {
+      "title": "Audience",
+      "description": "Employee or Customer.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

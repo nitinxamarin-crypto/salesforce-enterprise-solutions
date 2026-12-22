@@ -1,0 +1,31 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "Input:TargetCase" : {
+      "title" : "Input:Target Case",
+      "description" : "Target Case record reference",
+      "lightning:type" : "lightning__recordInfoType",
+      "lightning:sObjectInfo" : {
+        "apiName" : "Case"
+      },
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "Input:CarrierFacts" : {
+      "title" : "Input:Carrier Facts",
+      "description" : "Optional live carrier telemetry facts",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "Input:HandoffEvidence" : {
+      "title" : "Input:Handoff Evidence",
+      "description" : "Verified handoff evidence JSON from inspect_record_evidence",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

@@ -1,0 +1,14 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "displayResult": {
+      "title": "Display Result",
+      "description": "Structured customer-safe display card payload rendered by c/serviceExplorerCard.",
+      "lightning:type": "c__serviceExplorerResult",
+      "lightning:isPII": false,
+      "copilotAction:isDisplayable": true,
+      "copilotAction:isUsedByPlanner": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

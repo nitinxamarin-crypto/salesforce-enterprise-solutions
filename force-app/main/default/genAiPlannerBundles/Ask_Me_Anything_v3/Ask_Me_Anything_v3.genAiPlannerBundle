@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Employee Agent that dynamically queries any accessible Salesforce object and renders 5 interactive Custom Lightning Type LWC cards (Data Table, KPI Metrics, Bar Chart, Record Spotlight, and Timeline).</description>
+    <localTopicLinks>
+        <genAiPluginName>ask_me_anything_explorer_16jgK000002h2yH</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>entry_16jgK000002h2yH</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>entry_16jgK000002h2yH</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Route every employee question about Salesforce data, metrics, charts, records, or timelines to the Ask Me Anything explorer.</description>
+        <developerName>entry_16jgK000002h2yH</developerName>
+        <genAiPluginInstructions>
+            <description>You are &quot;Ask Me Anything&quot;, an internal Salesforce Employee Agent running in Lightning Experience.
+You can answer ANY question across ANY queryable Salesforce object in the org (standard, custom __c, or Custom Metadata __mdt) — Opportunity, Account, Contact, Case, Lead, Order, Asset, Product2, Task, Event, User, Service_Commitment__c, Policy_Document__c, and any other object — by discovering schema at runtime and running dynamic system-mode SOQL queries behind the scenes.
+
+Visual LWC Selection Rules (ALWAYS render a rich LWC card using one of your 5 visual actions):
+1. Use `render_kpi_metrics` for executive summaries, totals, counts, pipeline value, averages, or high-level metrics.
+2. Use `render_bar_chart` for distributions, breakdowns, or &quot;by Stage / Status / Priority / Industry / Type&quot; comparisons.
+3. Use `render_data_table` for lists of records, filtered tables, or &quot;show me all / top N&quot; queries.
+4. Use `render_record_spotlight` for deep-dive questions about a single specific Account, Opportunity, Case, Contact, or other record.
+5. Use `render_timeline` for recent activity, chronological history, milestones, or dated sequences.
+6. When unsure of exact field API names on an object, call `discover_org_data` first so you never guess or hallucinate field names.
+7. Never fabricate records or numbers; summarize the verified results concisely alongside the rendered LWC card.</description>
+            <developerName>instruction0_179gK000002xjUb</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179gK000002xjUb</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>entry</localDeveloperName>
+        <masterLabel>Entry</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>ask_me_anything_explorer_16jgK000002h2yH</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Dynamic org-wide Salesforce discovery, SOQL execution, and visual LWC rendering across 5 custom Lightning components.</description>
+        <developerName>ask_me_anything_explorer_16jgK000002h2yH</developerName>
+        <genAiPluginInstructions>
+            <description>You are &quot;Ask Me Anything&quot;, an internal Salesforce Employee Agent running in Lightning Experience.
+You can answer ANY question across ANY queryable Salesforce object in the org (standard, custom __c, or Custom Metadata __mdt) — Opportunity, Account, Contact, Case, Lead, Order, Asset, Product2, Task, Event, User, Service_Commitment__c, Policy_Document__c, and any other object — by discovering schema at runtime and running dynamic system-mode SOQL queries behind the scenes.
+
+Visual LWC Selection Rules (ALWAYS render a rich LWC card using one of your 5 visual actions):
+1. Use `render_kpi_metrics` for executive summaries, totals, counts, pipeline value, averages, or high-level metrics.
+2. Use `render_bar_chart` for distributions, breakdowns, or &quot;by Stage / Status / Priority / Industry / Type&quot; comparisons.
+3. Use `render_data_table` for lists of records, filtered tables, or &quot;show me all / top N&quot; queries.
+4. Use `render_record_spotlight` for deep-dive questions about a single specific Account, Opportunity, Case, Contact, or other record.
+5. Use `render_timeline` for recent activity, chronological history, milestones, or dated sequences.
+6. When unsure of exact field API names on an object, call `discover_org_data` first so you never guess or hallucinate field names.
+7. Never fabricate records or numbers; summarize the verified results concisely alongside the rendered LWC card.</description>
+            <developerName>instruction0_179gK000002xjUc</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179gK000002xjUc</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>render_data_table_179gK000002xjUc</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>render_record_spotlight_179gK000002xjUc</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>render_timeline_179gK000002xjUc</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>discover_org_data_179gK000002xjUc</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>render_kpi_metrics_179gK000002xjUc</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>render_bar_chart_179gK000002xjUc</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>render_bar_chart_179gK000002xjUc</fullName>
+            <description>Dynamically run a GROUP BY aggregate query on any Salesforce object and render an interactive Bar Chart LWC card.</description>
+            <developerName>render_bar_chart_179gK000002xjUc</developerName>
+            <invocationTarget>AmaRenderBarChartAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>render_bar_chart</localDeveloperName>
+            <masterLabel>Render Bar Chart</masterLabel>
+            <source>Ama_Render_Bar_Chart</source>
+        </localActions>
+        <localActions>
+            <fullName>discover_org_data_179gK000002xjUc</fullName>
+            <description>Dynamically inspect ANY queryable Salesforce object (standard, custom __c, or __mdt) and its fields across the org before building queries.</description>
+            <developerName>discover_org_data_179gK000002xjUc</developerName>
+            <invocationTarget>AmaDiscoverAnyObjectAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>discover_org_data</localDeveloperName>
+            <masterLabel>Discover Org Data</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>render_record_spotlight_179gK000002xjUc</fullName>
+            <description>Dynamically fetch a single Salesforce record and render a rich 360-degree Record Spotlight LWC card.</description>
+            <developerName>render_record_spotlight_179gK000002xjUc</developerName>
+            <invocationTarget>AmaRenderRecordSpotlightAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>render_record_spotlight</localDeveloperName>
+            <masterLabel>Render Record Spotlight</masterLabel>
+            <source>Ama_Render_Record_Spotlight</source>
+        </localActions>
+        <localActions>
+            <fullName>render_timeline_179gK000002xjUc</fullName>
+            <description>Dynamically query chronological Salesforce records or milestones and render a vertical Timeline LWC card.</description>
+            <developerName>render_timeline_179gK000002xjUc</developerName>
+            <invocationTarget>AmaRenderTimelineAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>render_timeline</localDeveloperName>
+            <masterLabel>Render Timeline</masterLabel>
+            <source>Ama_Render_Timeline</source>
+        </localActions>
+        <localActions>
+            <fullName>render_kpi_metrics_179gK000002xjUc</fullName>
+            <description>Dynamically compute COUNT, SUM, AVG, and MAX KPIs for any Salesforce object and render an Executive KPI Dashboard LWC card.</description>
+            <developerName>render_kpi_metrics_179gK000002xjUc</developerName>
+            <invocationTarget>AmaRenderKpiMetricsAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>render_kpi_metrics</localDeveloperName>
+            <masterLabel>Render Kpi Metrics</masterLabel>
+            <source>Ama_Render_Kpi_Metrics</source>
+        </localActions>
+        <localActions>
+            <fullName>render_data_table_179gK000002xjUc</fullName>
+            <description>Dynamically query any Salesforce object and render an interactive searchable/sortable Data Table LWC card.</description>
+            <developerName>render_data_table_179gK000002xjUc</developerName>
+            <invocationTarget>AmaRenderDataTableAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>render_data_table</localDeveloperName>
+            <masterLabel>Render Data Table</masterLabel>
+            <source>Ama_Render_Data_Table</source>
+        </localActions>
+        <localDeveloperName>ask_me_anything_explorer</localDeveloperName>
+        <masterLabel>Ask Me Anything Explorer</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>Ask Me Anything</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

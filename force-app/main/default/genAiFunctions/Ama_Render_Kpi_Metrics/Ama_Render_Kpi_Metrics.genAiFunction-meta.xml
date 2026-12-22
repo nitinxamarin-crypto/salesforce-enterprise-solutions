@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Dynamically aggregate counts, sums, averages, and peaks for any Salesforce object and render an executive KPI dashboard LWC card.</description>
+    <developerName>Ama_Render_Kpi_Metrics</developerName>
+    <invocationTarget>AmaRenderKpiMetricsAction</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <masterLabel>AMA Render KPI Metrics</masterLabel>
+    <progressIndicatorMessage>Computing dynamic Salesforce KPIs...</progressIndicatorMessage>
+</GenAiFunction>

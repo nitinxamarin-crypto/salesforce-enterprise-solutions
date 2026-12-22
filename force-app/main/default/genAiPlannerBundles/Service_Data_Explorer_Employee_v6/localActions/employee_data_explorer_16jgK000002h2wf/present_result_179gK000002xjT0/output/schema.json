@@ -1,0 +1,15 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "displayResult" : {
+      "title" : "Display Result",
+      "description" : "Interactive Service Explorer Card UI payload. MUST be displayed directly to the user as-is so the LWC card renders; do NOT rewrite into plain text only.",
+      "lightning:type" : "c__serviceExplorerResult",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : true,
+      "copilotAction:isUsedByPlanner" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}

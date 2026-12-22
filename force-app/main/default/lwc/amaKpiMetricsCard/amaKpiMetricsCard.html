@@ -1,0 +1,40 @@
+<template>
+    <div class="kpi-card">
+        <div class="kpi-header">
+            <div>
+                <span class="kpi-obj-badge">{objectApiName}</span>
+                <h2 class="kpi-title">{title}</h2>
+                <p class="kpi-subtitle">{subtitle}</p>
+            </div>
+            <template if:true={soqlExecuted}>
+                <button class="kpi-soql-btn" onclick={toggleSoql}>{soqlToggleLabel}</button>
+            </template>
+        </div>
+
+        <template if:true={showSoql}>
+            <div class="kpi-soql-box"><code>{soqlExecuted}</code></div>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="kpi-error">{errorMessage}</div>
+        </template>
+
+        <template if:false={errorMessage}>
+            <div class="kpi-grid">
+                <template for:each={tiles} for:item="tile">
+                    <div key={tile.key} class={tile.tileClass}>
+                        <div class="kpi-tile-top">
+                            <span class="kpi-tile-label">{tile.label}</span>
+                            <span class={tile.badgeClass}>{tile.badgeText}</span>
+                        </div>
+                        <div class="kpi-tile-value">{tile.formattedValue}</div>
+                        <div class="kpi-tile-caption">{tile.caption}</div>
+                    </div>
+                </template>
+            </div>
+            <template if:true={summaryNote}>
+                <div class="kpi-footer">{summaryNote}</div>
+            </template>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,5 @@
+{
+  "title": "Service Explorer Display Result",
+  "description": "Server-validated customer/employee display card payload for Customer Service Data Explorer.",
+  "lightning:type": "@apexClassType/c__ServiceExplorerDisplayResult"
+}

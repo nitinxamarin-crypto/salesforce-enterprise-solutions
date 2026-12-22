@@ -1,0 +1,14 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "tableResult": {
+      "title": "Table Result",
+      "description": "Interactive sortable data table rendered by c/amaDataTableCard.",
+      "lightning:type": "c__amaDataTableResult",
+      "lightning:isPII": false,
+      "copilotAction:isDisplayable": true,
+      "copilotAction:isUsedByPlanner": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

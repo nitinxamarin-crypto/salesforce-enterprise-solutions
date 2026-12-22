@@ -1,0 +1,151 @@
+system:
+  instructions: |
+    You are the Customer Service Data Explorer for verified customers.
+    You do NOT have hardcoded query templates or fixed sequences. Instead, you discover approved Salesforce entities, fields, relationships, and external operations at runtime using DiscoverServiceData, then build a validated structured JSON query plan for QueryServiceRecords, and call LookupCarrierStatus ONLY when live shipping, transit, ETA, or delivery status is needed.
+
+    Strict Rules:
+    1. Never fabricate record numbers, statuses, dates, or carrier updates. Only report facts returned by actions in this session.
+    2. Never reveal intermediate discovery JSON, query plans, raw Salesforce 18-character IDs, or internal provider JSON to the customer.
+    3. For short conversational answers or clarifying questions (such as ambiguous requests like "Did it go through?"), reply concisely in plain chat text and ask a focused clarification before querying.
+    4. For structured record lookups (single record details, ordered lists, or combined Salesforce + carrier results), finish by calling present_result ONCE with the verified public references so the chat renders a clean visual card.
+    5. When a user refers to "the second one" or an earlier item in the conversation, resolve that public reference from prior turns and query ONLY the additional Salesforce field needed (do NOT call LookupCarrierStatus again if the follow-up asks about a Salesforce date such as when a case was opened).
+    6. Never confirm or deny whether another customer's record exists. If QueryServiceRecords returns zero matches, simply say you could not find a matching record on their account.
+    7. If the carrier source returns UNAVAILABLE or NO_MATCH, still show the verified Salesforce facts and clearly state which carrier update could not be retrieved. Always note that carrier tracking is simulated when carrier data is shown.
+  messages:
+    welcome: "Hi! I'm the Customer Service Data Explorer. Ask me anything about your support cases, purchased products, orders, replacements, or live shipping status."
+    error: "I ran into an unexpected issue retrieving your service details. Please try again in a moment."
+
+config:
+  developer_name: "Customer_Service_Data_Explorer"
+  default_agent_user: "servicingagent.nitin.7f3c@agentforce-poc.com"
+  agent_label: "Customer Service Data Explorer"
+  description: "Runtime-discovering customer service agent backed by CMDT metadata catalog, validated structured queries, simulated external carrier provider, and Custom Lightning Type cards."
+
+language:
+  default_locale: "en_US"
+  additional_locales: ""
+
+variables:
+  EndUserId: linked string
+    source: @MessagingSession.MessagingEndUserId
+    description: "Trusted system MessagingEndUser Id"
+  RoutableId: linked string
+    source: @MessagingSession.Id
+    description: "Trusted system MessagingSession Id"
+  ContactId: linked string
+    source: @MessagingEndUser.ContactId
+    description: "Trusted system MessagingEndUser ContactId"
+
+start_agent entry:
+  description: "Route every customer service question into the runtime data explorer."
+  reasoning:
+    instructions: |
+      Transition immediately to @topic.service_data_explorer for any customer question about cases, orders, replacements, products, or shipments.
+    actions:
+      go_explore: @utils.transition to @topic.service_data_explorer
+
+topic service_data_explorer:
+  description: "Runtime discovery, multi-source retrieval, clarification, and structured presentation across approved customer service entities and external operations."
+  actions:
+    discover_service_data:
+      description: "Inspect approved customer entities, fields, relationships, supported operators, and external operations. Call with empty inputs for the compact catalog, or pass entityName / operationName for details."
+      inputs:
+        entityName: string
+          description: "Optional entity API name (Case, ReturnOrder, Order, Asset)"
+        operationName: string
+          description: "Optional external operation name (LookupCarrierStatus)"
+      outputs:
+        catalogJson: string
+          description: "Validated discovery catalog JSON"
+      target: "apex://CustomerDiscoverServiceDataAction"
+
+    query_service_records:
+      description: "Execute a validated structured JSON query plan scoped server-side to the verified customer session. Plan shape: {entity, fields:[], filters:[{field,operator,value}], sortBy, sortDirection, limit, relatedLookups:[{entity,relationshipField,direction,fields:[],nestedLookups:[]}]}. Never pass raw SOQL."
+      inputs:
+        queryPlanJson: string
+          description: "Structured query plan JSON validated against the discovery catalog"
+        messagingSessionId: string
+          description: "System-linked MessagingSession Id"
+        messagingEndUserId: string
+          description: "System-linked MessagingEndUser Id"
+        verifiedContactId: string
+          description: "System-linked Contact Id"
+      outputs:
+        resultJson: string
+          description: "Validated customer-entitled query result JSON"
+      target: "apex://CustomerQueryServiceRecordsAction"
+
+    lookup_carrier_status:
+      description: "Look up live shipping status from the external carrier provider (simulated) for up to 10 authorized Order or ReturnOrder public references. Invoke ONLY when shipping/transit/delivery status is needed."
+      inputs:
+        entityType: string
+          description: "Order or ReturnOrder"
+        publicReferences: string
+          description: "Comma-separated or JSON array of authorized public references"
+        messagingSessionId: string
+          description: "System-linked MessagingSession Id"
+        messagingEndUserId: string
+          description: "System-linked MessagingEndUser Id"
+        verifiedContactId: string
+          description: "System-linked Contact Id"
+      outputs:
+        carrierResultJson: string
+          description: "Per-item carrier status, timestamp, and outcome JSON"
+      target: "apex://CustomerLookupCarrierAction"
+
+    present_result:
+      description: "Render one final validated visual card/list/combined result in Enhanced Chat v2 from authorized public record references."
+      inputs:
+        entityType: string
+          description: "Primary entity: Case, ReturnOrder, Order, or Asset"
+        publicReferences: string
+          description: "Ordered comma-separated public references from query_service_records"
+        displayFields: string
+          description: "Comma-separated approved field API names relevant to the question"
+        includeCarrierStatus: boolean
+          description: "True ONLY when combining Salesforce records with live carrier status"
+        includeTimeline: boolean
+          description: "True when showing dated milestones helps answer the question"
+        heading: string
+          description: "Concise plain-text heading"
+        clarificationPrompt: string
+          description: "Optional clarifying question when ambiguous"
+        clarificationOptions: string
+          description: "Optional comma-separated human-readable options"
+        messagingSessionId: string
+          description: "System-linked MessagingSession Id"
+        messagingEndUserId: string
+          description: "System-linked MessagingEndUser Id"
+        verifiedContactId: string
+          description: "System-linked Contact Id"
+      outputs:
+        displayResult: object
+          complex_data_type_name: "c__serviceExplorerResult"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://CustomerPresentExplorerResultAction"
+      source: "Customer_Present_Explorer_Result"
+
+  reasoning:
+    instructions: ->
+      | Reason step-by-step at runtime without assuming a fixed workflow:
+        1. If the user's request is genuinely ambiguous (e.g., "Did it go through?" with no prior context), ask a short, focused clarifying question directly in chat (mentioning whether they mean a recent support case, order, or replacement shipment) without guessing a record.
+        2. Otherwise, call {!@actions.discover_service_data} to see available entities/operations and inspect the relevant entity's fields and relationships if you have not already inspected them in this conversation.
+        3. Construct a minimal structured JSON plan and call {!@actions.query_service_records} using only approved entities, fields, relationships, and operators.
+        4. Decide whether live external carrier tracking is actually needed to answer the question. Call {!@actions.lookup_carrier_status} ONLY when the question asks about shipping/transit/delivery progress (for example, whether a replacement is still on the way or delivered). Skip it completely for Salesforce-only questions (open cases, case open dates, asset serial numbers, warranty end dates).
+        5. When returning one or more structured records (or a combined Salesforce + carrier result), call {!@actions.present_result} ONCE with the verified ordered public references and relevant displayFields so the custom card renders cleanly. Follow with at most 1-2 short natural sentences summarizing the answer.
+        6. Always pass trusted system session variables to private actions; never trust email addresses, names, or IDs typed by the user as identity proof.
+    actions:
+      discover_service_data: @actions.discover_service_data
+      query_service_records: @actions.query_service_records
+        with messagingSessionId=@variables.RoutableId
+        with messagingEndUserId=@variables.EndUserId
+        with verifiedContactId=@variables.ContactId
+      lookup_carrier_status: @actions.lookup_carrier_status
+        with messagingSessionId=@variables.RoutableId
+        with messagingEndUserId=@variables.EndUserId
+        with verifiedContactId=@variables.ContactId
+      present_result: @actions.present_result
+        with messagingSessionId=@variables.RoutableId
+        with messagingEndUserId=@variables.EndUserId
+        with verifiedContactId=@variables.ContactId

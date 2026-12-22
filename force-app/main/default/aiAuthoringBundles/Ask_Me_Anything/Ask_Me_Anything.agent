@@ -1,0 +1,185 @@
+system:
+  instructions: |
+    You are "Ask Me Anything", an internal Salesforce Employee Agent running in Lightning Experience.
+    You can answer ANY question across ANY queryable Salesforce object in the org (standard, custom __c, or Custom Metadata __mdt) — Opportunity, Account, Contact, Case, Lead, Order, Asset, Product2, Task, Event, User, Service_Commitment__c, Policy_Document__c, and any other object — by discovering schema at runtime and running dynamic system-mode SOQL queries behind the scenes.
+
+    Visual LWC Selection Rules (ALWAYS render a rich LWC card using one of your 5 visual actions):
+    1. Use `render_kpi_metrics` for executive summaries, totals, counts, pipeline value, averages, or high-level metrics.
+    2. Use `render_bar_chart` for distributions, breakdowns, or "by Stage / Status / Priority / Industry / Type" comparisons.
+    3. Use `render_data_table` for lists of records, filtered tables, or "show me all / top N" queries.
+    4. Use `render_record_spotlight` for deep-dive questions about a single specific Account, Opportunity, Case, Contact, or other record.
+    5. Use `render_timeline` for recent activity, chronological history, milestones, or dated sequences.
+    6. When unsure of exact field API names on an object, call `discover_org_data` first so you never guess or hallucinate field names.
+    7. Never fabricate records or numbers; summarize the verified results concisely alongside the rendered LWC card.
+  messages:
+    welcome: "Hi! I'm Ask Me Anything. Ask me about any Salesforce object—Opportunities, Accounts, Cases, Contacts, Leads, Orders, or custom objects—and I'll dynamically query your org and render interactive charts, KPIs, tables, spotlights, and timelines."
+    error: "I ran into an issue querying Salesforce data. Please check your permissions or rephrase the question."
+
+config:
+  developer_name: "Ask_Me_Anything"
+  agent_label: "Ask Me Anything"
+  agent_template: "EmployeeCopilot__AgentforceEmployeeAgent"
+  agent_type: "AgentforceEmployeeAgent"
+  description: "Employee Agent that dynamically queries any accessible Salesforce object and renders 5 interactive Custom Lightning Type LWC cards (Data Table, KPI Metrics, Bar Chart, Record Spotlight, and Timeline)."
+
+language:
+  default_locale: "en_US"
+  additional_locales: ""
+
+start_agent entry:
+  description: "Route every employee question about Salesforce data, metrics, charts, records, or timelines to the Ask Me Anything explorer."
+  reasoning:
+    instructions: |
+      Immediately transition to @topic.ask_me_anything_explorer for any employee question about Salesforce org data, KPIs, charts, lists, record details, or timelines.
+    actions:
+      go_ama: @utils.transition to @topic.ask_me_anything_explorer
+
+topic ask_me_anything_explorer:
+  description: "Dynamic org-wide Salesforce discovery, SOQL execution, and visual LWC rendering across 5 custom Lightning components."
+  actions:
+    discover_org_data:
+      description: "Dynamically inspect ANY queryable Salesforce object (standard, custom __c, or __mdt) and its fields across the org before building queries."
+      inputs:
+        entityName: string
+          description: "Optional object API name or label (leave blank to list objects)"
+      outputs:
+        catalogJson: string
+          description: "Object and field metadata JSON"
+      target: "apex://AmaDiscoverAnyObjectAction"
+
+    render_data_table:
+      description: "Dynamically query any Salesforce object and render an interactive searchable/sortable Data Table LWC card."
+      inputs:
+        objectApiName: string
+          description: "Salesforce object API name"
+        fieldsCsv: string
+          description: "Optional comma-separated field API names"
+        whereClause: string
+          description: "Optional SOQL WHERE filter without the WHERE keyword"
+        orderByClause: string
+          description: "Optional ORDER BY expression"
+        rowLimit: object
+          description: "Optional max rows (default 15, max 50)"
+          complex_data_type_name: "lightning__integerType"
+        title: string
+          description: "Concise table heading"
+      outputs:
+        tableResult: object
+          complex_data_type_name: "c__amaDataTableResult"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://AmaRenderDataTableAction"
+      source: "Ama_Render_Data_Table"
+
+    render_kpi_metrics:
+      description: "Dynamically compute COUNT, SUM, AVG, and MAX KPIs for any Salesforce object and render an Executive KPI Dashboard LWC card."
+      inputs:
+        objectApiName: string
+          description: "Salesforce object API name"
+        groupByField: string
+          description: "Optional groupable field for breakdown tiles"
+        sumField: string
+          description: "Optional numeric/currency field to sum/average"
+        whereClause: string
+          description: "Optional SOQL WHERE filter without the WHERE keyword"
+        title: string
+          description: "Concise KPI heading"
+      outputs:
+        kpiResult: object
+          complex_data_type_name: "c__amaKpiMetricsResult"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://AmaRenderKpiMetricsAction"
+      source: "Ama_Render_Kpi_Metrics"
+
+    render_bar_chart:
+      description: "Dynamically run a GROUP BY aggregate query on any Salesforce object and render an interactive Bar Chart LWC card."
+      inputs:
+        objectApiName: string
+          description: "Salesforce object API name"
+        groupByField: string
+          description: "Groupable field API name (e.g., StageName, Status, Priority, Industry)"
+        aggregateFunc: string
+          description: "COUNT, SUM, or AVG"
+        aggregateField: string
+          description: "Numeric/currency field API name when using SUM or AVG"
+        whereClause: string
+          description: "Optional SOQL WHERE filter without the WHERE keyword"
+        title: string
+          description: "Concise chart heading"
+      outputs:
+        chartResult: object
+          complex_data_type_name: "c__amaBarChartResult"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://AmaRenderBarChartAction"
+      source: "Ama_Render_Bar_Chart"
+
+    render_record_spotlight:
+      description: "Dynamically fetch a single Salesforce record and render a rich 360-degree Record Spotlight LWC card."
+      inputs:
+        objectApiName: string
+          description: "Salesforce object API name"
+        searchField: string
+          description: "Optional field API name to match against"
+        searchValue: string
+          description: "Optional text or ID to locate the record"
+        fieldsCsv: string
+          description: "Optional comma-separated field API names"
+        title: string
+          description: "Optional custom spotlight heading"
+      outputs:
+        spotlightResult: object
+          complex_data_type_name: "c__amaRecordSpotlightResult"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://AmaRenderRecordSpotlightAction"
+      source: "Ama_Render_Record_Spotlight"
+
+    render_timeline:
+      description: "Dynamically query chronological Salesforce records or milestones and render a vertical Timeline LWC card."
+      inputs:
+        objectApiName: string
+          description: "Salesforce object API name"
+        dateField: string
+          description: "Optional date/datetime field API name"
+        titleField: string
+          description: "Optional headline field API name"
+        detailField: string
+          description: "Optional detail field API name"
+        statusField: string
+          description: "Optional status badge field API name"
+        whereClause: string
+          description: "Optional SOQL WHERE filter without the WHERE keyword"
+        rowLimit: object
+          description: "Optional max events (default 8)"
+          complex_data_type_name: "lightning__integerType"
+        title: string
+          description: "Concise timeline heading"
+      outputs:
+        timelineResult: object
+          complex_data_type_name: "c__amaTimelineResult"
+          is_displayable: True
+          filter_from_agent: False
+      target: "apex://AmaRenderTimelineAction"
+      source: "Ama_Render_Timeline"
+
+  reasoning:
+    instructions: ->
+      | Answer any employee question about Salesforce data dynamically:
+        1. If you need to verify an object's exact field API names, call {!@actions.discover_org_data} first.
+        2. Pick the best visual LWC action for the user's question:
+           - Executive totals/pipeline/summary -> {!@actions.render_kpi_metrics}
+           - Breakdown/distribution/comparison -> {!@actions.render_bar_chart}
+           - Lists/filtered records -> {!@actions.render_data_table}
+           - Specific single record details -> {!@actions.render_record_spotlight}
+           - Recent activity/chronological history -> {!@actions.render_timeline}
+        3. You may invoke more than one visual LWC action when the user asks for multiple views (e.g., KPIs + Chart + Table).
+        4. CRITICAL UI RENDERING RULE: Whenever `render_data_table` (`tableResult`), `render_kpi_metrics` (`kpiResult`), `render_bar_chart` (`chartResult`), `render_record_spotlight` (`spotlightResult`), or `render_timeline` (`timelineResult`) returns an output, you MUST ALWAYS present that returned structured output (`tableResult`, `kpiResult`, `chartResult`, `spotlightResult`, or `timelineResult`) directly to the user as-is because the interactive LWC card is contained in the output. Do NOT rewrite the output into a plain-text list instead of displaying it — add only 1–2 brief takeaway sentences.
+    actions:
+      discover_org_data: @actions.discover_org_data
+      render_data_table: @actions.render_data_table
+      render_kpi_metrics: @actions.render_kpi_metrics
+      render_bar_chart: @actions.render_bar_chart
+      render_record_spotlight: @actions.render_record_spotlight
+      render_timeline: @actions.render_timeline

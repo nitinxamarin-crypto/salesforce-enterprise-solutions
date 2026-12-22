@@ -1,0 +1,49 @@
+{
+  "required": ["objectApiName"],
+  "unevaluatedProperties": false,
+  "properties": {
+    "objectApiName": {
+      "title": "Object API Name",
+      "description": "Any accessible Salesforce object API name, e.g., Opportunity, Case, Account, Contact, Lead, Order, Product2, or custom __c / __mdt.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "fieldsCsv": {
+      "title": "Fields CSV",
+      "description": "Optional comma-separated field API names to display as columns.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "whereClause": {
+      "title": "WHERE Clause",
+      "description": "Optional SOQL WHERE filter without the WHERE keyword.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "orderByClause": {
+      "title": "ORDER BY Clause",
+      "description": "Optional ORDER BY expression, e.g., Amount DESC.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "rowLimit": {
+      "title": "Row Limit",
+      "description": "Optional maximum number of rows (default 15, max 50).",
+      "lightning:type": "lightning__integerType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "title": {
+      "title": "Title",
+      "description": "Concise card heading.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

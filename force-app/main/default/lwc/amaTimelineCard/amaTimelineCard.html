@@ -1,0 +1,53 @@
+<template>
+    <div class="tl-card">
+        <div class="tl-header">
+            <div>
+                <span class="tl-badge">{objectApiName}</span>
+                <h2 class="tl-title">{title}</h2>
+                <p class="tl-subtitle">{subtitle}</p>
+            </div>
+            <template if:true={soqlExecuted}>
+                <button class="tl-soql-btn" onclick={toggleSoql}>{soqlToggleLabel}</button>
+            </template>
+        </div>
+
+        <template if:true={showSoql}>
+            <div class="tl-soql-box"><code>{soqlExecuted}</code></div>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="tl-error">{errorMessage}</div>
+        </template>
+
+        <template if:false={errorMessage}>
+            <div class="tl-body">
+                <template if:true={hasEvents}>
+                    <div class="tl-rail">
+                        <template for:each={events} for:item="ev">
+                            <div key={ev.key} class="tl-item">
+                                <span class={ev.dotClass}></span>
+                                <div class="tl-content">
+                                    <div class="tl-meta">
+                                        <span class="tl-date">{ev.dateLabel}</span>
+                                        <span class={ev.pillClass}>{ev.statusBadge}</span>
+                                    </div>
+                                    <button
+                                        class="tl-headline"
+                                        data-id={ev.recordId}
+                                        onclick={handleOpenRecord}
+                                    >
+                                        {ev.headline}
+                                    </button>
+                                    <p class="tl-detail">{ev.detail}</p>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <template if:false={hasEvents}>
+                    <div class="tl-empty">No timeline events found.</div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

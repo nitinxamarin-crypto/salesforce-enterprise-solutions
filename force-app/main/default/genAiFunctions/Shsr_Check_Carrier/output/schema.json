@@ -1,0 +1,14 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "shipmentResult": {
+      "title": "Shipment Status Result",
+      "description": "Structured live carrier status card rendered by c/shsrShipmentCard.",
+      "lightning:type": "c__shsrShipmentStatus",
+      "lightning:isPII": false,
+      "copilotAction:isDisplayable": true,
+      "copilotAction:isUsedByPlanner": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

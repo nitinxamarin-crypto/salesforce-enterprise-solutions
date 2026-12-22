@@ -1,0 +1,63 @@
+<template>
+    <div class="chart-card">
+        <div class="chart-header">
+            <div>
+                <span class="chart-badge">{objectApiName}</span>
+                <h2 class="chart-title">{title}</h2>
+                <p class="chart-subtitle">{subtitle}</p>
+            </div>
+            <div class="chart-header-right">
+                <span class="chart-total-pill">{totalLabel}</span>
+                <template if:true={soqlExecuted}>
+                    <button class="chart-soql-btn" onclick={toggleSoql}>{soqlToggleLabel}</button>
+                </template>
+            </div>
+        </div>
+
+        <template if:true={showSoql}>
+            <div class="chart-soql-box"><code>{soqlExecuted}</code></div>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="chart-error">{errorMessage}</div>
+        </template>
+
+        <template if:false={errorMessage}>
+            <div class="chart-body">
+                <template if:true={hasBars}>
+                    <template for:each={bars} for:item="bar">
+                        <div
+                            key={bar.key}
+                            class={bar.rowClass}
+                            data-label={bar.label}
+                            onclick={handleSelectBar}
+                        >
+                            <div class="chart-row-head">
+                                <span class="chart-bar-label">
+                                    <span class="chart-rank">#{bar.rank}</span>
+                                    {bar.label}
+                                </span>
+                                <span class="chart-bar-val">
+                                    <strong>{bar.formattedValue}</strong>
+                                    <span class="chart-pct">({bar.percentOfTotal}%)</span>
+                                </span>
+                            </div>
+                            <div class="chart-track">
+                                <div class={bar.fillClass} style={bar.fillStyle}></div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+                <template if:false={hasBars}>
+                    <div class="chart-empty">No grouped records available for this chart.</div>
+                </template>
+            </div>
+
+            <template if:true={selectedBar}>
+                <div class="chart-detail-banner">
+                    Selected: <strong>{selectedBar.label}</strong> — {selectedBar.formattedValue} ({selectedBar.percentOfTotal}% of total)
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

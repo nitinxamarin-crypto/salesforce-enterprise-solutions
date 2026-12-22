@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Render one final validated visual card/list/combined result in Lightning for the signed-in employee.</description>
+    <developerName>Employee_Present_Explorer_Result</developerName>
+    <invocationTarget>EmployeePresentExplorerResultAction</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <masterLabel>Employee Present Service Explorer Result</masterLabel>
+    <progressIndicatorMessage>Formatting verified employee service details...</progressIndicatorMessage>
+</GenAiFunction>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities><application>Agentforce_Explorer</application><visible>true</visible></applicationVisibilities>
+    <classAccesses><apexClass>OpsCopilotConfigService</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>OpsOrderRefundAction</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>OpsAccountBriefingAction</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>OpsCopilotOrchestrator</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>OpsCopilotEvalRunner</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>CaseStatusLookup</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>EscalateToHumanAction</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>PolicySearchAction</apexClass><enabled>true</enabled></classAccesses>
+    <description>Admin &amp; Demo Operator access for Agentforce Explorer Command Center.</description>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Session_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Topic__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Action_Type__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Action_Name__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Status__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Latency_Ms__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Guardrail_Triggered__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Sanitized_Input__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Sanitized_Output__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Error_Message__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Eval_Category__c</field><readable>true</readable></fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Agentforce Explorer Admin</label>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Agent_Interaction_Log__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Policy_Document__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <tabSettings><tab>Agentforce_Explorer</tab><visibility>Visible</visibility></tabSettings>
+</PermissionSet>

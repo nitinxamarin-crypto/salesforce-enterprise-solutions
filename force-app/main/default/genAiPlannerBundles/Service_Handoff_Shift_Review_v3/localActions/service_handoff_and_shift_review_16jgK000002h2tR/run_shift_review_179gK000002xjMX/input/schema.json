@@ -1,0 +1,21 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "refreshFirst" : {
+      "title" : "Refresh First",
+      "description" : "True to refresh the Service_Commitment__c index idempotently before ranking",
+      "lightning:type" : "lightning__booleanType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "scopeFilter" : {
+      "title" : "Scope Filter",
+      "description" : "DUE_BEFORE_SHIFT_END, TRANSFERRED_BEFORE_SHIFT_END, TRANSFERRED_ONLY, or ALL_OPEN",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

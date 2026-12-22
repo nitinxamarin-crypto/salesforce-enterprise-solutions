@@ -1,0 +1,486 @@
+<template>
+    <div class="studio-shell">
+        <!-- Executive Header Banner -->
+        <div class="hero-header">
+            <div>
+                <div class="hero-kicker">SALESFORCE AGENTFORCE · HYBRID REASONING POC</div>
+                <h1 class="hero-title">Enterprise Servicing Agent — Control Plane &amp; Debugger</h1>
+                <p class="hero-sub">
+                    Interactive workbench wired to real Apex Actions, Autolaunched Flow, Swappable Snowflake Adapter, and KPI telemetry in this org.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <lightning-button label="Seed / Verify Data" variant="neutral" onclick={handleSeedData} disabled={isBusy}></lightning-button>
+                <lightning-button label="Refresh KPIs" variant="brand" onclick={loadDashboard} disabled={isBusy}></lightning-button>
+            </div>
+        </div>
+
+        <!-- LIVE VISUAL ARCHITECTURE PIPELINE (Lights up based on the last turn!) -->
+        <div class="pipeline-strip">
+            <div class="pipeline-label">LIVE EXECUTION FLOW (LIGHTS UP PER TURN):</div>
+            <div class="pipeline-nodes">
+                <div class={node1Class}>
+                    <span class="node-num">1</span>
+                    <span class="node-name">Context</span>
+                    <span class="node-sub">{contextShort}</span>
+                </div>
+                <span class="arrow">→</span>
+                <div class={node2Class}>
+                    <span class="node-num">2</span>
+                    <span class="node-name">Guardrail</span>
+                    <span class="node-sub">{guardrailShort}</span>
+                </div>
+                <span class="arrow">→</span>
+                <div class={node3Class}>
+                    <span class="node-num">3</span>
+                    <span class="node-name">Topic Router</span>
+                    <span class="node-sub">{topicShort}</span>
+                </div>
+                <span class="arrow">→</span>
+                <div class={node4Class}>
+                    <span class="node-num">4</span>
+                    <span class="node-name">Action Layer</span>
+                    <span class="node-sub">{actionShort}</span>
+                </div>
+                <span class="arrow">→</span>
+                <div class={node5Class}>
+                    <span class="node-num">5</span>
+                    <span class="node-name">KPI Telemetry</span>
+                    <span class="node-sub">{telemetryShort}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls: Execution Context + Live Failure Simulator -->
+        <div class="controls-card">
+            <div class="slds-grid slds-wrap slds-grid_vertical-align-end slds-gutters_small">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                    <lightning-combobox
+                        name="agentType"
+                        label="1. Agent Mode (Who does the agent run as?)"
+                        value={agentType}
+                        options={agentTypeOptions}
+                        onchange={handleAgentTypeChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                    <lightning-combobox
+                        name="regionFilter"
+                        label="2. Policy Region Filter (RAG Metadata)"
+                        value={regionFilter}
+                        options={regionOptions}
+                        onchange={handleRegionChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                    <lightning-input
+                        type="toggle"
+                        label="3. Customer Verified (OTP Gate)"
+                        checked={isVerified}
+                        disabled={isEmployeeMode}
+                        message-toggle-active="Verified"
+                        message-toggle-inactive="Unverified"
+                        onchange={handleVerifiedChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-12 slds-text-align_right">
+                    <span class="context-pill">{contextSummary}</span>
+                </div>
+            </div>
+
+            <div class="failure-bar slds-m-top_small">
+                <span class="failure-title">4. TEST PRODUCTION FAILURE MODES:</span>
+                <lightning-input type="checkbox" label="Snowflake Timeout (5s)" checked={simulateTimeout} onchange={handleTimeoutToggle}></lightning-input>
+                <lightning-input type="checkbox" label="Stale Snowflake Data (&gt;36h)" checked={simulateStale} onchange={handleStaleToggle}></lightning-input>
+                <lightning-input type="checkbox" label="Policy Conflict (v1 $1k vs v2 $50)" checked={simulateConflict} onchange={handleConflictToggle}></lightning-input>
+            </div>
+        </div>
+
+        <lightning-tabset variant="scoped" class="main-tabs">
+            <!-- TAB 1: LIVE AGENT & TRACE DEBUGGER -->
+            <lightning-tab label="1. Live Demo &amp; Debugger" value="debugger">
+                <!-- Grouped Color-Coded Scenarios -->
+                <div class="scenario-groups">
+                    <div class="group-box group-det">
+                        <div class="group-head">
+                            <span class="dot dot-det"></span>
+                            <strong>Deterministic Code (Zero LLM — Exact Facts &amp; Math)</strong>
+                        </div>
+                        <div class="chip-row">
+                            <template for:each={deterministicChips} for:item="chip">
+                                <button key={chip.id} class="chip chip-det" data-prompt={chip.prompt} onclick={handleChipClick} disabled={isBusy}>
+                                    <span class="chip-sub">{chip.tag}</span>
+                                    <span class="chip-main">{chip.label}</span>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="group-box group-rag">
+                        <div class="group-head">
+                            <span class="dot dot-rag"></span>
+                            <strong>Hybrid AI / Grounded RAG (Citations &amp; PII Masking)</strong>
+                        </div>
+                        <div class="chip-row">
+                            <template for:each={hybridChips} for:item="chip">
+                                <button key={chip.id} class="chip chip-rag" data-prompt={chip.prompt} onclick={handleChipClick} disabled={isBusy}>
+                                    <span class="chip-sub">{chip.tag}</span>
+                                    <span class="chip-main">{chip.label}</span>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="group-box group-guard">
+                        <div class="group-head">
+                            <span class="dot dot-guard"></span>
+                            <strong>Safety Guardrails (Escalation &amp; Security)</strong>
+                        </div>
+                        <div class="chip-row">
+                            <template for:each={guardrailChips} for:item="chip">
+                                <button key={chip.id} class="chip chip-guard" data-prompt={chip.prompt} onclick={handleChipClick} disabled={isBusy}>
+                                    <span class="chip-sub">{chip.tag}</span>
+                                    <span class="chip-main">{chip.label}</span>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2-Column Chat + Debugger -->
+                <div class="slds-grid slds-wrap slds-gutters_small slds-m-top_small">
+                    <!-- Left: Conversation -->
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12">
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <span>Customer / Employee Conversation</span>
+                                <span class="muted-note">Session {sessionId}</span>
+                            </div>
+                            <div class="chat-feed">
+                                <template for:each={messages} for:item="msg">
+                                    <div key={msg.id} class={msg.rowClass}>
+                                        <div class={msg.bubbleClass}>
+                                            <div class="msg-meta">{msg.sender}</div>
+                                            <div class="msg-text">{msg.text}</div>
+                                            <template if:true={msg.metaBadge}>
+                                                <div class="msg-footer">{msg.metaBadge}</div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template if:true={isBusy}>
+                                    <div class="slds-p-around_small">
+                                        <lightning-spinner alternative-text="Executing Action" size="small"></lightning-spinner>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="chat-input-bar">
+                                <lightning-input
+                                    type="text"
+                                    variant="label-hidden"
+                                    placeholder="Type a custom question (e.g. 'Check Snowflake usage for Northwind')..."
+                                    value={draftMessage}
+                                    onchange={handleDraftChange}
+                                    onkeydown={handleKeyDown}
+                                    class="chat-input">
+                                </lightning-input>
+                                <lightning-button label="Send" variant="brand" onclick={handleSend} disabled={isBusy}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Plain-English Trace Debugger -->
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12">
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <span>What Happened Under the Hood</span>
+                                <template if:true={latestTrace}>
+                                    <span class="trace-id">{latestTrace.traceRecordName} · {latestTrace.totalLatencyMs} ms · ${latestTrace.estAgentCost}</span>
+                                </template>
+                            </div>
+
+                            <template if:true={latestTrace}>
+                                <div class="slds-p-around_small">
+                                    <!-- Plain-English Architectural Takeaway -->
+                                    <div class="takeaway-box slds-m-bottom_small">
+                                        <div class="takeaway-title">ARCHITECTURAL TAKEAWAY (WHY THIS DESIGN?)</div>
+                                        <div class="takeaway-text">{architecturalTakeaway}</div>
+                                    </div>
+
+                                    <div class="trace-summary-grid slds-m-bottom_small">
+                                        <div class="trace-kv">
+                                            <span class="kv-label">Topic Routed To</span>
+                                            <span class="kv-val">{latestTrace.topic}</span>
+                                        </div>
+                                        <div class="trace-kv">
+                                            <span class="kv-label">Reasoning Path</span>
+                                            <span class={pathBadgeClass}>{latestTrace.executionPath}</span>
+                                        </div>
+                                        <div class="trace-kv">
+                                            <span class="kv-label">Salesforce Component Called</span>
+                                            <span class="kv-val">{latestTrace.actionInvoked}</span>
+                                        </div>
+                                        <div class="trace-kv">
+                                            <span class="kv-label">Source of Truth / Citation</span>
+                                            <span class="kv-val">{latestTrace.groundedSource}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="section-cap">STEP-BY-STEP EXECUTION TIMELINE</div>
+                                    <div class="step-list slds-m-bottom_small">
+                                        <template for:each={latestTrace.steps} for:item="st">
+                                            <div key={st.stepNumber} class="step-row">
+                                                <div class="step-top">
+                                                    <strong>{st.stage}</strong>
+                                                    <span>
+                                                        <span class="step-badge">{st.badge}</span>
+                                                        <span class="step-ms">{st.durationMs} ms</span>
+                                                    </span>
+                                                </div>
+                                                <div class="step-detail">{st.detail}</div>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <div class="section-cap">SESSION VARIABLES</div>
+                                    <div class="var-list slds-m-bottom_small">
+                                        <template for:each={variableRows} for:item="v">
+                                            <div key={v.key} class="var-row">
+                                                <span class="var-key">{v.key}</span>
+                                                <span class="var-val">{v.value}</span>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <lightning-button label={jsonToggleLabel} variant="base" onclick={toggleRawJson}></lightning-button>
+                                    <template if:true={showRawJson}>
+                                        <pre class="raw-json">{latestTrace.rawTraceJson}</pre>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <template if:false={latestTrace}>
+                                <div class="empty-trace">
+                                    <strong>Pick any colored scenario button on the top bar to start.</strong>
+                                    <p class="slds-m-top_x-small">
+                                        Tip: Try <em>Snowflake Usage</em> first while Unverified (hits the Auth Gate), then toggle <em>Customer Verified</em> ON and click it again, then check <em>Policy Conflict</em> to show a safe refusal!
+                                    </p>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </lightning-tab>
+
+            <!-- TAB 2: EXECUTIVE KPIs -->
+            <lightning-tab label="2. KPIs &amp; Sponsor Charter" value="kpis" onactive={loadDashboard}>
+                <div class="kpi-grid slds-m-bottom_medium">
+                    <div class="kpi-card kpi-good">
+                        <div class="kpi-label">True Containment Rate</div>
+                        <div class="kpi-value">{dashboard.trueContainmentRate}%</div>
+                        <div class="kpi-sub">Excludes {dashboard.reopenedCount} 7-day reopen(s) · Raw: {dashboard.rawContainmentRate}%</div>
+                    </div>
+                    <div class="kpi-card kpi-good">
+                        <div class="kpi-label">Est. Cost / Turn vs. Human</div>
+                        <div class="kpi-value">${dashboard.avgAgentCost}</div>
+                        <div class="kpi-sub">Human Tier-1 baseline: ${dashboard.humanBaselineCost} ({dashboard.estCostSavingsPct}% savings)</div>
+                    </div>
+                    <div class="kpi-card kpi-warn">
+                        <div class="kpi-label">Escalation Rate</div>
+                        <div class="kpi-value">{dashboard.escalationRate}%</div>
+                        <div class="kpi-sub">Warm handoffs &amp; credit cap halts</div>
+                    </div>
+                    <div class="kpi-card kpi-info">
+                        <div class="kpi-label">Deterministic Path (Path A)</div>
+                        <div class="kpi-value">{dashboard.deterministicRate}%</div>
+                        <div class="kpi-sub">Zero-LLM calls (fast, cheap, auditable)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Grounded Citation Rate</div>
+                        <div class="kpi-value">{dashboard.groundedRate}%</div>
+                        <div class="kpi-sub">Backed by CRM, Snowflake, or Policy</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Guardrails · Avg Latency</div>
+                        <div class="kpi-value">{dashboard.guardrailBlocks} · {dashboard.avgLatencyMs}ms</div>
+                        <div class="kpi-sub">{dashboard.totalTurns} turns logged in Agent_Trace__c</div>
+                    </div>
+                </div>
+
+                <div class="guide-card slds-m-bottom_medium">
+                    <h3>Phased Sponsor Charter (Turning "Reduce Cost &amp; Improve CX" into Committed KPIs)</h3>
+                    <div class="slds-grid slds-wrap slds-gutters_small">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                            <div class="phase-box">
+                                <strong>Phase 1 (Weeks 1–4): Read-Only + Shadow Mode</strong>
+                                <p>Launch top 2 read-only intents (Case Status + Policy Q&amp;A). Baseline AHT, CSAT, and 7-day repeat contacts before committing targets.</p>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                            <div class="phase-box">
+                                <strong>Phase 2 (Weeks 5–8): Snowflake + Capped Actions</strong>
+                                <p>Connect curated Snowflake Gold views (Zero-Copy or parameterized REST). Enforce deterministic SLA credit math with $50 autonomous cap.</p>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                            <div class="phase-box">
+                                <strong>Phase 3 (Weeks 9+): Scale + Continuous QA</strong>
+                                <p>Weekly sampled QA + Testing Center persona regressions; monitor True Containment (7-day reopen counter-metric) and Flex Credit cost per intent.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-cap">RECENT TURN TRACES (Agent_Trace__c)</div>
+                <div class="table-wrap">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead>
+                            <tr>
+                                <th>Trace</th>
+                                <th>Mode</th>
+                                <th>Utterance</th>
+                                <th>Topic</th>
+                                <th>Action</th>
+                                <th>Est. Cost</th>
+                                <th>Latency</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={dashboard.recentTraces} for:item="tr">
+                                <tr key={tr.Id}>
+                                    <td>{tr.Name}</td>
+                                    <td>{tr.Agent_Type__c}</td>
+                                    <td class="truncate-cell">{tr.User_Utterance__c}</td>
+                                    <td>{tr.Topic_Selected__c}</td>
+                                    <td>{tr.Action_Invoked__c}</td>
+                                    <td>${tr.Est_Agent_Cost__c}</td>
+                                    <td>{tr.Latency_Ms__c} ms</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </lightning-tab>
+
+            <!-- TAB 3: SYSTEM MAP & ARCHITECTURE TRADE-OFFS -->
+            <lightning-tab label="3. System Map &amp; Trade-Offs" value="guide">
+                <!-- Component Map so user knows EVERY piece in the org -->
+                <div class="guide-card slds-m-bottom_small">
+                    <h3>What Is Built in This Org (Plain-English Component Map)</h3>
+                    <div class="table-wrap">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr>
+                                    <th>Layer</th>
+                                    <th>Exact Component Name</th>
+                                    <th>What It Does &amp; Why It Uses This Tool</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Live Agentforce Agent</strong></td>
+                                    <td><code>ServicingAgent</code> (Agent Script)</td>
+                                    <td>Real published &amp; active Agentforce Service Agent running as dedicated least-privilege user <code>servicingagent.nitin.7f3c@agentforce-poc.com</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Deterministic Apex</strong></td>
+                                    <td><code>CaseStatusLookup</code></td>
+                                    <td>Normalizes case numbers (e.g. 1026 → 00001026) and queries Case <code>WITH USER_MODE</code>. Zero LLM hallucination.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Declarative Flow</strong></td>
+                                    <td><code>Get_Customer_Account_Overview</code></td>
+                                    <td>Autolaunched Flow reading Account fields. Used when admins should maintain simple CRM lookups without Apex.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Snowflake Adapter</strong></td>
+                                    <td><code>SnowflakeDataAdapter</code> + <code>MockSnowflakeProvider</code> + <code>RestSnowflakeProvider</code></td>
+                                    <td>Swappable integration layer (Mock Gold Snapshot ↔ Snowflake SQL REST API via Named Credential). Parameterized queries only — never text-to-SQL.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Financial Math Guardrail</strong></td>
+                                    <td><code>CalculateCreditEligibilityAction</code></td>
+                                    <td>Computes SLA credit proration (10% / 25%) and enforces $50 auto-cap / $500 Tier-2 cap. Refuses if data is stale or policy conflicts.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Grounded RAG + Masking</strong></td>
+                                    <td><code>PolicySearchAction</code> &amp; <code>CaseSummaryAction</code></td>
+                                    <td>Filters active policies by region with citations, detects v1/v2 conflicts, and masks emails/phones before LLM synthesis.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Warm Escalation</strong></td>
+                                    <td><code>EscalateToHumanAction</code></td>
+                                    <td>Sets Case Priority=High, Status=Escalated, and logs an internal handoff CaseComment so the human agent has full context.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Snowflake Integration Trade-offs -->
+                <div class="guide-card slds-m-bottom_small">
+                    <h3>Snowflake Integration Trade-Offs (How to Answer the Architecture Probe)</h3>
+                    <div class="table-wrap">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr>
+                                    <th>Option</th>
+                                    <th>Freshness</th>
+                                    <th>Latency</th>
+                                    <th>Snowflake Compute</th>
+                                    <th>When to Pick</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Data Cloud Zero-Copy</strong></td>
+                                    <td>Near real-time</td>
+                                    <td>Medium</td>
+                                    <td>Per-query warehouse credit</td>
+                                    <td>Customer already owns Data Cloud and wants unified Customer 360 without ETL duplication.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Snowflake SQL REST API</strong></td>
+                                    <td>Real-time</td>
+                                    <td>Low–Med (watch cold start)</td>
+                                    <td>Warehouse wake + query</td>
+                                    <td>Need live point lookups on curated Gold views via Named Credential + parameterized bindings.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scheduled Sync / CRM Cache</strong></td>
+                                    <td>Batch (15m–24h; check watermark)</td>
+                                    <td>Lowest (&lt;50ms SOQL)</td>
+                                    <td>Lowest &amp; predictable</td>
+                                    <td>Phase 1 high-volume servicing where 1h lag is fine + freshness disclosure guardrail is enforced.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters_small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                        <div class="guide-card">
+                            <h3>When to Use Agentforce vs. When NOT To</h3>
+                            <ul>
+                                <li><strong>Choose Agentforce:</strong> CRM-heavy servicing, Service Cloud messaging, native Flow/Apex actions, Trust Layer PII masking, and fast enterprise governance.</li>
+                                <li><strong>Do NOT let the LLM do:</strong> Financial math, entitlement/cap checks, exact ticket status, or identity gates — put those in deterministic Apex/Flow.</li>
+                                <li><strong>Choose Custom (LangGraph / Bedrock):</strong> Fine-tuned proprietary models, custom sub-second streaming voice, or non-Salesforce VPC residency.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                        <div class="guide-card">
+                            <h3>Employee vs. Service Agent &amp; Real Debugging</h3>
+                            <ul>
+                                <li><strong>Employee Agent:</strong> Internal staff (Lightning/Slack). Runs as <em>logged-in user</em> (Profile, FLS, Sharing automatic).</li>
+                                <li><strong>Service Agent:</strong> External customers. Runs as dedicated <em>EinsteinServiceAgent User</em> — requires least-privilege perm sets + OTP verification gate.</li>
+                                <li><strong>Debugging &amp; QA:</strong> Agentforce Builder (Simulate vs Live Test, millisecond Trace bars, generated prompt) + VS Code <em>Agent Tracer</em> JSON + Testing Center persona suites.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </lightning-tab>
+        </lightning-tabset>
+    </div>
+</template>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <agentAccesses>
+        <agentName>Service_Handoff_Shift_Review</agentName>
+        <enabled>true</enabled>
+    </agentAccesses>
+    <classAccesses><apexClass>ShsrShipmentStatusResult</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>ShsrEvidenceService</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>ShsrCommitmentIndexService</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>ShsrInspectRecordEvidenceAction</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>ShsrCheckCarrierAction</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>ShsrRetrievePolicyAction</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>ShsrShiftReviewAction</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>ShsrDraftResponseAction</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>ShsrCreateFollowUpTaskAction</apexClass><enabled>true</enabled></classAccesses>
+    <description>Employee permissions for Service Handoff and Shift Review (respects sharing &amp; FLS; never grants View All or Modify All).</description>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Account__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Case__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Contact__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Due_At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Fulfillment_Evidence_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Fulfillment_Note__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Last_Refreshed_At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Original_Due_At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Promise_Summary__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Recipient__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Source_Record_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Source_Timestamp__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Source_Type__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Speaker__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Statement_Type__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Status__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Service_Commitment__c.Superseding_Source_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Task.Shsr_Idempotency_Key__c</field><readable>true</readable></fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>SHSR Service Handoff Employee</label>
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>true</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Service_Commitment__c</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <objectPermissions>
+        <allowCreate>false</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Policy_Document__c</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+</PermissionSet>

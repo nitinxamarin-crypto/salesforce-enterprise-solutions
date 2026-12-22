@@ -1,0 +1,87 @@
+<template>
+    <div class="ama-card">
+        <div class="ama-header">
+            <div class="ama-header-left">
+                <span class="ama-badge">{objectApiName}</span>
+                <h2 class="ama-title">{title}</h2>
+                <p class="ama-subtitle">{subtitle}</p>
+            </div>
+            <div class="ama-header-actions">
+                <span class="ama-count-pill">{filteredCount} rows</span>
+                <button class="ama-icon-btn" title="Export CSV" onclick={handleExportCsv}>CSV</button>
+            </div>
+        </div>
+
+        <template if:true={errorMessage}>
+            <div class="ama-error">{errorMessage}</div>
+        </template>
+
+        <template if:false={errorMessage}>
+            <div class="ama-toolbar">
+                <input
+                    type="search"
+                    class="ama-search"
+                    placeholder="Filter rows..."
+                    value={searchTerm}
+                    oninput={handleSearch}
+                />
+                <template if:true={soqlExecuted}>
+                    <button class="ama-soql-toggle" onclick={toggleSoql}>
+                        {soqlToggleLabel}
+                    </button>
+                </template>
+            </div>
+
+            <template if:true={showSoql}>
+                <div class="ama-soql-box"><code>{soqlExecuted}</code></div>
+            </template>
+
+            <template if:true={hasRows}>
+                <div class="ama-table-wrap">
+                    <table class="ama-table">
+                        <thead>
+                            <tr>
+                                <template for:each={columns} for:item="col">
+                                    <th key={col.apiName} data-field={col.apiName} onclick={handleSort} class="ama-th">
+                                        <span>{col.label}</span>
+                                        <span class="ama-sort-ind">{col.sortIndicator}</span>
+                                    </th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={visibleRows} for:item="row">
+                                <tr key={row.recordId} class="ama-tr">
+                                    <template for:each={row.cells} for:item="cell">
+                                        <td key={cell.key} class="ama-td">
+                                            <template if:true={cell.isPrimary}>
+                                                <button
+                                                    class="ama-link-btn"
+                                                    data-id={row.recordId}
+                                                    onclick={handleOpenRecord}
+                                                >
+                                                    {cell.displayValue}
+                                                </button>
+                                            </template>
+                                            <template if:false={cell.isPrimary}>
+                                                <template if:true={cell.isStatus}>
+                                                    <span class={cell.pillClass}>{cell.displayValue}</span>
+                                                </template>
+                                                <template if:false={cell.isStatus}>
+                                                    <span class="ama-cell-text">{cell.displayValue}</span>
+                                                </template>
+                                            </template>
+                                        </td>
+                                    </template>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+            <template if:false={hasRows}>
+                <div class="ama-empty">No matching records found.</div>
+            </template>
+        </template>
+    </div>
+</template>

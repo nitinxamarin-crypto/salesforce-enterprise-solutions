@@ -1,0 +1,14 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "timelineResult": {
+      "title": "Timeline Result",
+      "description": "Chronological activity timeline card rendered by c/amaTimelineCard.",
+      "lightning:type": "c__amaTimelineResult",
+      "lightning:isPII": false,
+      "copilotAction:isDisplayable": true,
+      "copilotAction:isUsedByPlanner": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

@@ -1,0 +1,5 @@
+{
+  "title": "AMA Data Table Result",
+  "description": "Dynamic interactive data table payload rendered by c/amaDataTableCard.",
+  "lightning:type": "@apexClassType/c__AmaDataTableResult"
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Dynamically query any accessible Salesforce object and render an interactive, searchable, sortable data table LWC card.</description>
+    <developerName>Ama_Render_Data_Table</developerName>
+    <invocationTarget>AmaRenderDataTableAction</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <masterLabel>AMA Render Data Table</masterLabel>
+    <progressIndicatorMessage>Running dynamic SOQL and building interactive data table...</progressIndicatorMessage>
+</GenAiFunction>

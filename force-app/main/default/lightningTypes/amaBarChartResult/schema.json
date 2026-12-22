@@ -1,0 +1,5 @@
+{
+  "title": "AMA Bar Chart Result",
+  "description": "Dynamic grouped bar chart payload rendered by c/amaBarChartCard.",
+  "lightning:type": "@apexClassType/c__AmaBarChartResult"
+}

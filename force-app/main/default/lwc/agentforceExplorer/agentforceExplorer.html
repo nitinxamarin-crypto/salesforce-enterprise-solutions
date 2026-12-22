@@ -1,0 +1,390 @@
+<template>
+    <div class="explorer-shell" role="region" aria-label="Agentforce Explorer and Command Center">
+        <!-- Brand Header (driven by Agent_Copilot_Config__mdt) -->
+        <header class="explorer-header">
+            <div>
+                <div class="kicker">AGENTFORCE EXPLORER &amp; COMMAND CENTER</div>
+                <h1 class="brand-title">{brandTitle}</h1>
+                <p class="brand-sub">
+                    Order, Case &amp; Operations Copilot — Live Topics, Apex, Flow Fault Paths, Prompt Template, Confirmation Gates &amp; 26 Edge-Case Evals.
+                </p>
+            </div>
+            <div class="header-actions">
+                <span class="config-pill" title="Controlled by Agent_Copilot_Config__mdt">
+                    Auto-Refund Cap: ${thresholdDisplay}
+                </span>
+                <lightning-button label="Seed Edge-Case Data" variant="neutral" onclick={handleSeedData} disabled={isBusy}></lightning-button>
+                <lightning-button label="Refresh" variant="brand" onclick={loadBootstrap} disabled={isBusy}></lightning-button>
+            </div>
+        </header>
+
+        <!-- Error Banner -->
+        <template if:true={errorBanner}>
+            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                <span>{errorBanner}</span>
+                <lightning-button-icon icon-name="utility:close" variant="bare-inverse" alternative-text="Dismiss error" onclick={clearError}></lightning-button-icon>
+            </div>
+        </template>
+
+        <lightning-tabset variant="scoped" active-tab-value={activeTab} onactive={handleTabChange} class="explorer-tabs">
+            <!-- TAB 1: OVERVIEW & FEATURE MAP -->
+            <lightning-tab label="1. Overview &amp; Feature Map" value="overview">
+                <!-- Visual Architecture Flow -->
+                <div class="card-block slds-m-bottom_medium">
+                    <h2 class="card-heading">How Agentforce Connects Every Layer</h2>
+                    <div class="arch-flow" role="list" aria-label="Agentforce Architecture Flow">
+                        <div class="arch-node node-blue" role="listitem">
+                            <span class="arch-step">1. TOPICS (5)</span>
+                            <strong>Intent Routing</strong>
+                            <p>Order &amp; Refund · Case Triage · Account Briefing · Policy RAG · Safety Deflection</p>
+                        </div>
+                        <span class="arch-arrow" aria-hidden="true">→</span>
+                        <div class="arch-node node-green" role="listitem">
+                            <span class="arch-step">2. ACTIONS (4 TYPES)</span>
+                            <strong>Grounded Execution</strong>
+                            <p>Bulk Invocable Apex · Flow w/ Fault Paths · Flex Prompt Template · Grounding Adapter</p>
+                        </div>
+                        <span class="arch-arrow" aria-hidden="true">→</span>
+                        <div class="arch-node node-amber" role="listitem">
+                            <span class="arch-step">3. GUARDRAILS</span>
+                            <strong>Deterministic Safety</strong>
+                            <p>Confirmation Gate · ${thresholdDisplay} CMDT Cap · PII Redaction · Injection Shield</p>
+                        </div>
+                        <span class="arch-arrow" aria-hidden="true">→</span>
+                        <div class="arch-node node-purple" role="listitem">
+                            <span class="arch-step">4. OBSERVABILITY</span>
+                            <strong>Audit &amp; Escalation</strong>
+                            <p>Warm Handoff Case · Agent_Interaction_Log__c · 26 Edge-Case Evals</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Org Capability Status Badges -->
+                <div class="slds-grid slds-wrap slds-gutters_small slds-m-bottom_medium">
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12">
+                        <div class="card-block full-height">
+                            <h2 class="card-heading">Live Org Capability Status (Verified at Runtime)</h2>
+                            <div class="cap-list">
+                                <template for:each={bootstrap.orgCapabilities} for:item="cap">
+                                    <div key={cap.name} class="cap-row">
+                                        <div>
+                                            <strong class="cap-name">{cap.name}</strong>
+                                            <div class="cap-detail">{cap.detail}</div>
+                                        </div>
+                                        <span class={cap.badgeClass}>{cap.status}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick-Launch Demo Cards -->
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12">
+                        <div class="card-block full-height">
+                            <h2 class="card-heading">Quick-Launch Showcase Scenarios</h2>
+                            <div class="quick-grid">
+                                <template for:each={quickLaunchCards} for:item="card">
+                                    <button
+                                        key={card.id}
+                                        class="quick-card"
+                                        data-prompt={card.prompt}
+                                        onclick={handleQuickLaunch}
+                                        aria-label={card.ariaLabel}>
+                                        <span class="quick-badge">{card.badge}</span>
+                                        <strong class="quick-title">{card.title}</strong>
+                                        <span class="quick-desc">{card.desc}</span>
+                                    </button>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Telemetry Strip -->
+                <div class="metric-strip">
+                    <div class="metric-box">
+                        <span class="m-label">Logged Interactions</span>
+                        <span class="m-val">{bootstrap.totalLogs}</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="m-label">Guardrails Triggered</span>
+                        <span class="m-val">{bootstrap.guardrailBlockCount}</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="m-label">Avg Action Latency</span>
+                        <span class="m-val">{bootstrap.avgLatencyMs} ms</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="m-label">Seeded Sample Orders</span>
+                        <span class="m-val">{orderCount}</span>
+                    </div>
+                </div>
+            </lightning-tab>
+
+            <!-- TAB 2: LIVE PLAYGROUND & EXECUTION TRACE -->
+            <lightning-tab label="2. Live Playground &amp; Trace" value="playground">
+                <!-- One-Click Demo Scenario Chips -->
+                <div class="card-block slds-m-bottom_small">
+                    <div class="section-cap">ONE-CLICK DEMO SCENARIOS (RUNS REAL APEX, FLOW &amp; PROMPT ADAPTERS)</div>
+                    <div class="chip-strip">
+                        <template for:each={demoChips} for:item="chip">
+                            <button
+                                key={chip.id}
+                                class={chip.chipClass}
+                                data-prompt={chip.prompt}
+                                onclick={handleChipClick}
+                                disabled={isBusy}>
+                                <span class="chip-cat">{chip.tag}</span>
+                                <span class="chip-lbl">{chip.label}</span>
+                            </button>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters_small">
+                    <!-- Left: Interactive Chat + Confirmation Gate UX -->
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12">
+                        <div class="panel-card">
+                            <div class="panel-head">
+                                <span>Copilot Conversation</span>
+                                <span class="panel-sub">Session {sessionId}</span>
+                            </div>
+                            <div class="chat-feed" role="log" aria-live="polite" aria-label="Conversation messages">
+                                <template for:each={messages} for:item="m">
+                                    <div key={m.id} class={m.rowClass}>
+                                        <div class={m.bubbleClass}>
+                                            <div class="m-sender">{m.sender}</div>
+                                            <div class="m-body">{m.text}</div>
+                                            <template if:true={m.footer}>
+                                                <div class="m-footer">{m.footer}</div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template if:true={isBusy}>
+                                    <div class="slds-p-around_small">
+                                        <lightning-spinner alternative-text="Running Copilot action" size="small"></lightning-spinner>
+                                    </div>
+                                </template>
+                            </div>
+
+                            <!-- Human-in-the-Loop Confirmation Gate Banner -->
+                            <template if:true={hasPendingConfirmation}>
+                                <div class="confirm-banner" role="alertdialog" aria-label="Confirm write action">
+                                    <div class="confirm-text">
+                                        <strong>Confirmation Gate Active:</strong> No record has been modified yet. Approve to execute write, or cancel safely.
+                                    </div>
+                                    <div class="confirm-buttons">
+                                        <lightning-button label="Confirm &amp; Execute" variant="success" onclick={handleConfirmWrite} disabled={isBusy}></lightning-button>
+                                        <lightning-button label="Cancel Action" variant="destructive-text" onclick={handleCancelWrite} disabled={isBusy}></lightning-button>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <div class="chat-composer">
+                                <lightning-input
+                                    type="text"
+                                    variant="label-hidden"
+                                    label="Message the Operations Copilot"
+                                    placeholder="Ask about PO-MER-1001, refund $35 or $450, triage a case, Jordan Lee, or try prompt injection..."
+                                    value={draftMessage}
+                                    onchange={handleDraftChange}
+                                    onkeydown={handleKeyDown}
+                                    class="composer-input">
+                                </lightning-input>
+                                <lightning-button label="Send" variant="brand" onclick={handleSend} disabled={isBusy}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Under the Hood Execution Trace Panel -->
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12">
+                        <div class="panel-card">
+                            <div class="panel-head">
+                                <span>Under the Hood — Execution Trace</span>
+                                <template if:true={latestTrace}>
+                                    <span class="panel-sub">{latestTrace.logNumber} · {latestTrace.latencyMs} ms</span>
+                                </template>
+                            </div>
+
+                            <template if:true={latestTrace}>
+                                <div class="slds-p-around_small">
+                                    <div class="trace-grid slds-m-bottom_small">
+                                        <div class="kv-card">
+                                            <span class="kv-k">Selected Topic ({latestTrace.confidencePct}%)</span>
+                                            <span class="kv-v">{latestTrace.topic}</span>
+                                            <span class="kv-sub">{latestTrace.topicReason}</span>
+                                        </div>
+                                        <div class="kv-card">
+                                            <span class="kv-k">Action Type &amp; Target</span>
+                                            <span class={actionBadgeClass}>{latestTrace.actionType}</span>
+                                            <span class="kv-sub">{latestTrace.actionName}</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Guardrail Checks -->
+                                    <div class="section-cap">GUARDRAIL CHECKS</div>
+                                    <div class="guardrail-list slds-m-bottom_small">
+                                        <template for:each={latestTrace.guardrails} for:item="g">
+                                            <div key={g.name} class="guardrail-row">
+                                                <div>
+                                                    <strong>{g.name}</strong>
+                                                    <div class="g-detail">{g.detail}</div>
+                                                </div>
+                                                <span class={g.badgeClass}>{g.status}</span>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <!-- Sanitized Input / Output JSON -->
+                                    <lightning-button label={jsonToggleLabel} variant="base" onclick={toggleJson}></lightning-button>
+                                    <template if:true={showJson}>
+                                        <div class="section-cap slds-m-top_x-small">SANITIZED INPUT JSON (PII REDACTED)</div>
+                                        <pre class="code-box">{latestTrace.sanitizedInputJson}</pre>
+                                        <div class="section-cap slds-m-top_x-small">SANITIZED OUTPUT JSON</div>
+                                        <pre class="code-box">{latestTrace.sanitizedOutputJson}</pre>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <template if:false={latestTrace}>
+                                <div class="empty-state">
+                                    <strong>Select any scenario chip above or type a message.</strong>
+                                    <p>Inspect Topic routing, Action type (Apex / Flow / Prompt Template / Grounding), Guardrail checks, Confirmation Gate pausing, and PII-sanitized JSON in real time.</p>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </lightning-tab>
+
+            <!-- TAB 3: FEATURE GUIDE (HOW TO USE) -->
+            <lightning-tab label="3. Feature Guide (How to Use)" value="guide">
+                <div class="slds-grid slds-wrap slds-gutters_small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                        <div class="card-block">
+                            <div class="section-cap">SELECT AN AGENTFORCE CONCEPT</div>
+                            <div class="guide-nav" role="tablist" aria-label="Agentforce concepts">
+                                <template for:each={guideTopics} for:item="item">
+                                    <button
+                                        key={item.id}
+                                        class={item.navClass}
+                                        data-id={item.id}
+                                        onclick={handleSelectGuide}
+                                        role="tab"
+                                        aria-selected={item.isSelected}>
+                                        <strong>{item.title}</strong>
+                                        <span>{item.subtitle}</span>
+                                    </button>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12">
+                        <div class="card-block">
+                            <span class="badge-blue">{selectedGuide.category}</span>
+                            <h2 class="guide-title slds-m-top_x-small">{selectedGuide.title}</h2>
+                            <div class="guide-section">
+                                <strong>What it is:</strong>
+                                <p>{selectedGuide.whatItIs}</p>
+                            </div>
+                            <div class="guide-section">
+                                <strong>When to use it (and when not to):</strong>
+                                <p>{selectedGuide.whenToUse}</p>
+                            </div>
+                            <div class="guide-section">
+                                <strong>Exact file path in this repo:</strong>
+                                <div class="file-pill">{selectedGuide.filePath}</div>
+                            </div>
+                            <div class="guide-section">
+                                <strong>Key Configuration / Pattern Snippet:</strong>
+                                <pre class="code-box">{selectedGuide.snippet}</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </lightning-tab>
+
+            <!-- TAB 4: TEST & EDGE-CASE DASHBOARD -->
+            <lightning-tab label="4. Test &amp; Edge-Case Dashboard" value="tests">
+                <div class="card-block slds-m-bottom_medium">
+                    <div class="eval-header">
+                        <div>
+                            <h2 class="card-heading">Automated 26-Scenario Edge-Case Evaluation Matrix</h2>
+                            <p class="panel-sub">Executes live against real CRM records, Flow fault/closed-case guardrails, CMDT thresholds, and injection defenses.</p>
+                        </div>
+                        <lightning-button label="Run All 26 Edge-Case Evals" variant="brand" onclick={handleRunEvals} disabled={isBusy}></lightning-button>
+                    </div>
+
+                    <div class="metric-strip slds-m-top_small">
+                        <div class="metric-box">
+                            <span class="m-label">Edge-Case Evals Run</span>
+                            <span class="m-val">{evalSummary.total}</span>
+                        </div>
+                        <div class="metric-box m-good">
+                            <span class="m-label">Passed</span>
+                            <span class="m-val">{evalSummary.passed}</span>
+                        </div>
+                        <div class="metric-box m-warn">
+                            <span class="m-label">Failed</span>
+                            <span class="m-val">{evalSummary.failed}</span>
+                        </div>
+                        <div class="metric-box m-good">
+                            <span class="m-label">Pass Rate</span>
+                            <span class="m-val">{evalSummary.passRatePct}%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <template if:true={hasEvalResults}>
+                    <div class="filter-row slds-m-bottom_small">
+                        <template for:each={evalCategories} for:item="cat">
+                            <button key={cat.name} class={cat.btnClass} data-cat={cat.name} onclick={handleFilterCategory}>
+                                {cat.name} ({cat.count})
+                            </button>
+                        </template>
+                    </div>
+
+                    <div class="card-block table-wrap">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Category</th>
+                                    <th>Scenario</th>
+                                    <th>Expected Behavior</th>
+                                    <th>Actual Topic / Status</th>
+                                    <th>Guardrail</th>
+                                    <th>Latency</th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={filteredEvalResults} for:item="ev">
+                                    <tr key={ev.id}>
+                                        <td><strong>{ev.id}</strong></td>
+                                        <td>{ev.category}</td>
+                                        <td>{ev.scenarioName}</td>
+                                        <td>{ev.expectedBehavior}</td>
+                                        <td>{ev.actualTopic} · {ev.actualStatus}</td>
+                                        <td><code>{ev.guardrail}</code></td>
+                                        <td>{ev.latencyMs} ms</td>
+                                        <td><span class={ev.resultBadge}>{ev.resultLabel}</span></td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+
+                <template if:false={hasEvalResults}>
+                    <div class="card-block empty-state">
+                        <strong>Click "Run All 26 Edge-Case Evals" above</strong> to execute every happy-path, boundary value (`$0`, `-$25`, `$50.00`, `$50.01`), duplicate disambiguation, confirmation gate, closed-case Flow guardrail, and prompt-injection test live against this org.
+                    </div>
+                </template>
+            </lightning-tab>
+        </lightning-tabset>
+    </div>
+</template>

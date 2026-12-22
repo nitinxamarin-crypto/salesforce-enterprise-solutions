@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Run Shift Commitment Review</label>
+    <protected>false</protected>
+    <values><field>Operation_Name__c</field><value xsi:type="xsd:string">RunShiftCommitmentReview</value></values>
+    <values><field>Audience__c</field><value xsi:type="xsd:string">Employee</value></values>
+    <values><field>Accepts_Entities__c</field><value xsi:type="xsd:string">Case,Service_Commitment__c</value></values>
+    <values><field>Inputs_Description__c</field><value xsi:type="xsd:string">scopeFilter (ALL_OPEN, TRANSFERRED_ONLY, DUE_BEFORE_SHIFT_END) and optional refreshIndex boolean.</value></values>
+    <values><field>Outputs_Description__c</field><value xsi:type="xsd:string">Ranked outstanding commitments with timezone, shift end boundary, asOf timestamp, completeness flag, explainable ranking reason, and linked source record IDs.</value></values>
+    <values><field>Business_Meaning__c</field><value xsi:type="xsd:string">Deterministic end-of-shift commitment review executed in the signed-in lead's actual sharing and FLS context. Excludes fulfilled commitments and applies superseded/revised deadlines.</value></values>
+    <values><field>Is_Simulated__c</field><value xsi:type="xsd:boolean">false</value></values>
+    <values><field>Is_Active__c</field><value xsi:type="xsd:boolean">true</value></values>
+</CustomMetadata>

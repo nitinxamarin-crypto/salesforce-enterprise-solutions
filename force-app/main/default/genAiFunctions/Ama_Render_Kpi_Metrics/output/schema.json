@@ -1,0 +1,14 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "kpiResult": {
+      "title": "KPI Result",
+      "description": "Executive KPI dashboard card rendered by c/amaKpiMetricsCard.",
+      "lightning:type": "c__amaKpiMetricsResult",
+      "lightning:isPII": false,
+      "copilotAction:isDisplayable": true,
+      "copilotAction:isUsedByPlanner": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

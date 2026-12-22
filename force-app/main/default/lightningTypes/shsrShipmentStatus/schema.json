@@ -1,0 +1,5 @@
+{
+  "title": "SHSR Shipment Status Result",
+  "description": "Structured live external carrier status payload rendered by c/shsrShipmentCard in Lightning Desktop and Enhanced Web Chat v2.",
+  "lightning:type": "@apexClassType/c__ShsrShipmentStatusResult"
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Lookup Carrier Status</label>
+    <protected>false</protected>
+    <values><field>Operation_Name__c</field><value xsi:type="xsd:string">LookupCarrierStatus</value></values>
+    <values><field>Audience__c</field><value xsi:type="xsd:string">Both</value></values>
+    <values><field>Accepts_Entities__c</field><value xsi:type="xsd:string">Order,ReturnOrder</value></values>
+    <values><field>Inputs_Description__c</field><value xsi:type="xsd:string">Comma-separated or JSON array of up to 10 authorized public record references from QueryServiceRecords (Order.OrderNumber, Order.PoNumber, or ReturnOrder.ReturnOrderNumber) plus entityType ('Order' or 'ReturnOrder'). The server verifies entitlement and resolves the carrier key server-side.</value></values>
+    <values><field>Outputs_Description__c</field><value xsi:type="xsd:string">Per-item carrierStatus (In Transit, Out for Delivery, Delivered, Exception), carrierName, trackingNumber, lastUpdateUtc, estimatedDeliveryDate, actualDeliveryDate, lastLocation, providerOutcome (SUCCESS, NO_MATCH, UNAVAILABLE), and isSimulated=true.</value></values>
+    <values><field>Business_Meaning__c</field><value xsi:type="xsd:string">Authoritative external source for live shipping transit status, current carrier location, estimated delivery date, and actual completed delivery date. Live carrier status is NOT stored in Salesforce. Invoke only when the user's question requires shipping/transit/delivery progress; do not invoke for CRM-only questions like case open dates or ticket statuses.</value></values>
+    <values><field>Is_Simulated__c</field><value xsi:type="xsd:boolean">true</value></values>
+    <values><field>Is_Active__c</field><value xsi:type="xsd:boolean">true</value></values>
+</CustomMetadata>

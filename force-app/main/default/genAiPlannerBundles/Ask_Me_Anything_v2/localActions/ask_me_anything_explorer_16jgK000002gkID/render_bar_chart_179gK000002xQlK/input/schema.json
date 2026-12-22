@@ -1,0 +1,50 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "objectApiName" : {
+      "title" : "Object Api Name",
+      "description" : "Salesforce object API name",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "groupByField" : {
+      "title" : "Group By Field",
+      "description" : "Groupable field API name (e.g., StageName, Status, Priority, Industry)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "aggregateFunc" : {
+      "title" : "Aggregate Func",
+      "description" : "COUNT, SUM, or AVG",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "aggregateField" : {
+      "title" : "Aggregate Field",
+      "description" : "Numeric/currency field API name when using SUM or AVG",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "whereClause" : {
+      "title" : "Where Clause",
+      "description" : "Optional SOQL WHERE filter without the WHERE keyword",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "title" : {
+      "title" : "Title",
+      "description" : "Concise chart heading",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}

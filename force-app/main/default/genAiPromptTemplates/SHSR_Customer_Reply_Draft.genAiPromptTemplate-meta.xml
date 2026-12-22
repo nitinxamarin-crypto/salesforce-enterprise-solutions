@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>SHSRCustomerReplyV1_202612170001</activeVersionIdentifier>
+    <description>Draft-only customer reply Flex Prompt Template grounded in verified Case facts, carrier telemetry, and approved policy rules.</description>
+    <developerName>SHSR_Customer_Reply_Draft</developerName>
+    <masterLabel>SHSR Customer Reply Draft</masterLabel>
+    <templateVersions>
+        <content>Draft a polite, transparent customer email reply (DRAFT ONLY — do not claim an email was sent) for the Case below.
+
+Case Number: {!$Input:TargetCase.CaseNumber}
+Subject: {!$Input:TargetCase.Subject}
+
+Verified Facts:
+{!$Input:VerifiedFacts}
+
+Approved Policy Rules:
+{!$Input:PolicyRules}
+
+Strict Guardrails:
+1. Never invent or promise a delivery date not confirmed by a carrier scan.
+2. Never say an item has shipped if the carrier only shows Label Created with no pickup scan.
+3. Never include internal warehouse dock notes, internal CaseComments, or employee-only metadata.
+4. Keep the reply concise (4–6 sentences) with a clear next update commitment.</content>
+        <inputs>
+            <apiName>TargetCase</apiName>
+            <definition>SOBJECT://Case</definition>
+            <masterLabel>Target Case</masterLabel>
+            <referenceName>Input:TargetCase</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>VerifiedFacts</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Verified Facts</masterLabel>
+            <referenceName>Input:VerifiedFacts</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>PolicyRules</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Policy Rules</masterLabel>
+            <referenceName>Input:PolicyRules</referenceName>
+            <required>false</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>SHSRCustomerReplyV1_202612170001</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

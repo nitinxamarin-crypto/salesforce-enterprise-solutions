@@ -1,0 +1,5 @@
+{
+  "title": "AMA KPI Metrics Result",
+  "description": "Dynamic executive KPI metrics payload rendered by c/amaKpiMetricsCard.",
+  "lightning:type": "@apexClassType/c__AmaKpiMetricsResult"
+}

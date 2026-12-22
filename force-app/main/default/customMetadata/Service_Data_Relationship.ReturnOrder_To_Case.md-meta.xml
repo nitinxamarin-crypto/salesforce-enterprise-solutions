@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>ReturnOrder to Case</label>
+    <protected>false</protected>
+    <values><field>From_Entity__c</field><value xsi:type="xsd:string">ReturnOrder</value></values>
+    <values><field>To_Entity__c</field><value xsi:type="xsd:string">Case</value></values>
+    <values><field>Lookup_Field__c</field><value xsi:type="xsd:string">CaseId</value></values>
+    <values><field>Audience__c</field><value xsi:type="xsd:string">Both</value></values>
+    <values><field>Relationship_Meaning__c</field><value xsi:type="xsd:string">Links a ReturnOrder (replacement/RMA) back to the originating support Case. Traverse from Case to ReturnOrder (child) or ReturnOrder to Case (parent) to connect support tickets with replacements.</value></values>
+    <values><field>Is_Active__c</field><value xsi:type="xsd:boolean">true</value></values>
+</CustomMetadata>

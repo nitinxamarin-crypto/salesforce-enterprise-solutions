@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Dynamically execute a GROUP BY aggregate query on any Salesforce object and render a visual bar chart LWC card.</description>
+    <developerName>Ama_Render_Bar_Chart</developerName>
+    <invocationTarget>AmaRenderBarChartAction</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <masterLabel>AMA Render Bar Chart</masterLabel>
+    <progressIndicatorMessage>Building dynamic Salesforce bar chart...</progressIndicatorMessage>
+</GenAiFunction>

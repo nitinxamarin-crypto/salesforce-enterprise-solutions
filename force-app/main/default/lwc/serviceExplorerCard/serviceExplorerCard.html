@@ -1,0 +1,169 @@
+<template>
+    <section class="csde-root" role="region" aria-label={ariaRegionLabel}>
+        <!-- Partial Outage / Missing Source Banner -->
+        <template if:true={hasPartialWarning}>
+            <div class="csde-banner csde-banner-warn" role="alert">
+                <lightning-icon icon-name="utility:warning" size="xx-small" alternative-text="Warning" class="csde-icon-mr"></lightning-icon>
+                <span>{partialWarningMessage}</span>
+            </div>
+        </template>
+
+        <!-- Clarification / Empty / Unauthorized Conversational Card -->
+        <template if:true={isConversationalOutcome}>
+            <div class="csde-empty-card">
+                <p class="csde-empty-text">{conversationalMessage}</p>
+                <template if:true={hasClarificationOptions}>
+                    <div class="csde-option-list" role="group" aria-label="Suggested clarifications">
+                        <template for:each={clarificationOptionsList} for:item="opt">
+                            <template if:true={canSendMessage}>
+                                <button
+                                    key={opt.key}
+                                    type="button"
+                                    class="csde-option-btn"
+                                    data-prompt={opt.label}
+                                    onclick={handleSendFollowUp}>
+                                    {opt.label}
+                                </button>
+                            </template>
+                            <template if:false={canSendMessage}>
+                                <span key={opt.key} class="csde-option-pill">{opt.label}</span>
+                            </template>
+                        </template>
+                    </div>
+                    <template if:false={canSendMessage}>
+                        <p class="csde-hint">Reply with one of the options above to continue.</p>
+                    </template>
+                </template>
+            </div>
+        </template>
+
+        <!-- Structured Record Output (Single Card, Ordered List, Combined CRM + Carrier, or Partial) -->
+        <template if:true={hasItems}>
+            <header class="csde-header">
+                <div class="csde-heading-row">
+                    <h2 class="csde-heading">{heading}</h2>
+                    <span class="csde-count-pill">{countLabel}</span>
+                </div>
+                <template if:true={summary}>
+                    <p class="csde-summary">{summary}</p>
+                </template>
+            </header>
+
+            <ol class="csde-list" aria-label="Verified records">
+                <template for:each={normalizedItems} for:item="item">
+                    <li key={item.key} class="csde-card">
+                        <div class="csde-card-top">
+                            <div class="csde-title-block">
+                                <template if:true={isMultiItem}>
+                                    <span class="csde-index" aria-label={item.positionAria}>{item.position}</span>
+                                </template>
+                                <div class="csde-title-text">
+                                    <div class="csde-title">{item.title}</div>
+                                    <div class="csde-ref-line">
+                                        <span class="csde-ref-code">{item.entityType} {item.publicRef}</span>
+                                        <template if:true={item.secondaryRef}>
+                                            <span class="csde-secondary-ref"> · {item.secondaryRef}</span>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dual-source Status Strip (CRM Status vs External Carrier Status) -->
+                        <div class="csde-status-strip">
+                            <div class="csde-status-group">
+                                <span class="csde-source-label">Salesforce</span>
+                                <span class={item.crmBadgeClass}>{item.crmStatus}</span>
+                            </div>
+
+                            <template if:true={item.hasCarrierInfo}>
+                                <div class="csde-status-group">
+                                    <span class="csde-source-label">{item.carrierSourceLabel}</span>
+                                    <span class={item.carrierBadgeClass}>{item.carrierStatus}</span>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- External Carrier Detail Sub-panel -->
+                        <template if:true={item.hasCarrierInfo}>
+                            <div class={item.carrierPanelClass}>
+                                <template if:true={item.isCarrierUnavailable}>
+                                    <div class="csde-carrier-warn">
+                                        <strong>Carrier update unavailable:</strong> {item.carrierNote}
+                                    </div>
+                                </template>
+                                <template if:false={item.isCarrierUnavailable}>
+                                    <div class="csde-carrier-meta">
+                                        <template if:true={item.trackingNumber}>
+                                            <span><strong>Tracking:</strong> {item.trackingNumber}</span>
+                                        </template>
+                                        <template if:true={item.carrierLocation}>
+                                            <span><strong>Location:</strong> {item.carrierLocation}</span>
+                                        </template>
+                                        <template if:true={item.carrierLastUpdate}>
+                                            <span><strong>Updated:</strong> {item.carrierLastUpdate}</span>
+                                        </template>
+                                    </div>
+                                    <template if:true={item.carrierNote}>
+                                        <div class="csde-carrier-note">{item.carrierNote}</div>
+                                    </template>
+                                </template>
+                            </div>
+                        </template>
+
+                        <!-- Verified Key-Value Facts -->
+                        <template if:true={item.hasFacts}>
+                            <dl class="csde-facts">
+                                <template for:each={item.factsList} for:item="fact">
+                                    <div key={fact.key} class="csde-fact-row">
+                                        <dt class="csde-fact-label">{fact.label}</dt>
+                                        <dd class="csde-fact-value">{fact.value}</dd>
+                                    </div>
+                                </template>
+                            </dl>
+                        </template>
+
+                        <!-- Dated-Only Vertical Timeline (Rendered ONLY when actual dated events exist) -->
+                        <template if:true={item.hasTimeline}>
+                            <div class="csde-timeline" role="list" aria-label="Verified timeline">
+                                <template for:each={item.timelineList} for:item="ev">
+                                    <div key={ev.key} class="csde-tl-row" role="listitem">
+                                        <span class={ev.dotClass} aria-hidden="true"></span>
+                                        <div class="csde-tl-body">
+                                            <div class="csde-tl-title">
+                                                <span>{ev.eventLabel}</span>
+                                                <template if:true={ev.isEstimated}>
+                                                    <span class="csde-est-tag">Estimated</span>
+                                                </template>
+                                            </div>
+                                            <div class="csde-tl-date">{ev.eventDate} · {ev.source}</div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <!-- Optional Follow-Up Control (Uses Enhanced Chat v2 API only when supported) -->
+                        <template if:true={item.showFollowUpButton}>
+                            <div class="csde-actions">
+                                <button
+                                    type="button"
+                                    class="csde-followup-btn"
+                                    data-prompt={item.followUpPrompt}
+                                    onclick={handleSendFollowUp}>
+                                    {item.followUpLabel}
+                                </button>
+                            </div>
+                        </template>
+                    </li>
+                </template>
+            </ol>
+
+            <template if:true={isTruncated}>
+                <p class="csde-truncation-note">
+                    Showing the first {displayedCount} matching records. Ask to filter further or reference any item by number (for example, “the second one”).
+                </p>
+            </template>
+        </template>
+    </section>
+</template>

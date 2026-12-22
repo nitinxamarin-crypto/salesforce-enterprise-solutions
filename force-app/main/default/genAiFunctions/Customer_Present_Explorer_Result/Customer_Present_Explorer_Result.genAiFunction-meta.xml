@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Render one final validated visual card/list/combined result for the customer from authorized record references.</description>
+    <developerName>Customer_Present_Explorer_Result</developerName>
+    <invocationTarget>CustomerPresentExplorerResultAction</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <masterLabel>Customer Present Service Explorer Result</masterLabel>
+    <progressIndicatorMessage>Formatting verified service details...</progressIndicatorMessage>
+</GenAiFunction>

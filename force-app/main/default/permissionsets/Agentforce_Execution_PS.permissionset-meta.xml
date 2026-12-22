@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses><apexClass>OpsCopilotConfigService</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>OpsOrderRefundAction</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>OpsAccountBriefingAction</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>CaseStatusLookup</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>EscalateToHumanAction</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>PolicySearchAction</apexClass><enabled>true</enabled></classAccesses>
+    <description>Least-privilege Agent Execution Permission Set for OpsCopilotAgent: scoped read/create only (no Delete, no ModifyAll, no Admin UI access).</description>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Session_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Topic__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Action_Type__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Action_Name__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Status__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Latency_Ms__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Guardrail_Triggered__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Sanitized_Input__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Sanitized_Output__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Agent_Interaction_Log__c.Error_Message__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Policy_Document__c.Body__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Policy_Document__c.Category__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Policy_Document__c.Effective_Date__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Policy_Document__c.Is_Active__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Policy_Document__c.Policy_Code__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Policy_Document__c.Product__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Policy_Document__c.Region__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Policy_Document__c.Version__c</field><readable>true</readable></fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Agentforce Execution PS</label>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Agent_Interaction_Log__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Policy_Document__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+</PermissionSet>

@@ -1,0 +1,14 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "spotlightResult": {
+      "title": "Spotlight Result",
+      "description": "360-degree record spotlight card rendered by c/amaRecordSpotlightCard.",
+      "lightning:type": "c__amaRecordSpotlightResult",
+      "lightning:isPII": false,
+      "copilotAction:isDisplayable": true,
+      "copilotAction:isUsedByPlanner": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

@@ -1,0 +1,51 @@
+<template>
+    <div class="spot-card">
+        <div class="spot-header">
+            <div class="spot-header-main">
+                <div class="spot-badges">
+                    <span class="spot-obj-pill">{objectLabel}</span>
+                    <template if:true={statusBadge}>
+                        <span class={statusPillClass}>{statusBadge}</span>
+                    </template>
+                </div>
+                <h2 class="spot-title">{title}</h2>
+                <p class="spot-subtitle">{subtitle}</p>
+            </div>
+            <template if:true={recordId}>
+                <button class="spot-open-btn" onclick={handleOpenRecord}>Open Record ↗</button>
+            </template>
+        </div>
+
+        <template if:true={errorMessage}>
+            <div class="spot-error">{errorMessage}</div>
+        </template>
+
+        <template if:false={errorMessage}>
+            <div class="spot-grid">
+                <template for:each={fields} for:item="f">
+                    <div key={f.apiName} class="spot-field">
+                        <div class="spot-field-label">{f.label}</div>
+                        <div class="spot-field-value">{f.value}</div>
+                    </div>
+                </template>
+            </div>
+
+            <div class="spot-footer">
+                <div class="spot-chips">
+                    <template for:each={relatedItems} for:item="chip">
+                        <span key={chip.label} class="spot-chip">
+                            <strong>{chip.label}:</strong> {chip.value}
+                        </span>
+                    </template>
+                </div>
+                <template if:true={soqlExecuted}>
+                    <button class="spot-soql-btn" onclick={toggleSoql}>{soqlToggleLabel}</button>
+                </template>
+            </div>
+
+            <template if:true={showSoql}>
+                <div class="spot-soql-box"><code>{soqlExecuted}</code></div>
+            </template>
+        </template>
+    </div>
+</template>

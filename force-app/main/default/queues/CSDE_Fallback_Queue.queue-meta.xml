@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>CSDE Fallback Queue</name>
+    <queueMembers>
+        <users>
+            <user>nitinxamarin.492b1057d711@agentforce.com</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>CSDE_Messaging_Routing</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>MessagingSession</sobjectType>
+    </queueSobject>
+</Queue>

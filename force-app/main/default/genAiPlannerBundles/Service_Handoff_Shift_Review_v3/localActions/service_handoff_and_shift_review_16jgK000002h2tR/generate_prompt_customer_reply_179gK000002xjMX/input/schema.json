@@ -1,0 +1,31 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "Input:TargetCase" : {
+      "title" : "Input:Target Case",
+      "description" : "Target Case record reference",
+      "lightning:type" : "lightning__recordInfoType",
+      "lightning:sObjectInfo" : {
+        "apiName" : "Case"
+      },
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "Input:VerifiedFacts" : {
+      "title" : "Input:Verified Facts",
+      "description" : "Verified Case and carrier facts",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "Input:PolicyRules" : {
+      "title" : "Input:Policy Rules",
+      "description" : "Approved policy rules from retrieve_policy",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

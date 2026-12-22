@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Service Data Explorer Card</masterLabel>
+    <description>Response-driven Custom Lightning Type renderer for Customer Service Data Explorer across Enhanced Web Chat v2 and Lightning Desktop.</description>
+    <targets>
+        <target>lightning__AgentforceOutput</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AgentforceOutput">
+            <sourceType name="c__serviceExplorerResult"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

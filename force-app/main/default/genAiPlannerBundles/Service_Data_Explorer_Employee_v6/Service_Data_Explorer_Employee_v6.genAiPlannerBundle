@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lightning Employee Agent providing runtime-discovered cross-customer service data exploration with sharing, FLS, simulated carrier integration, and Custom Lightning Type cards.</description>
+    <localTopicLinks>
+        <genAiPluginName>employee_data_explorer_16jgK000002h2wf</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>entry_16jgK000002h2wf</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>entry_16jgK000002h2wf</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Route internal employee questions about any Salesforce org data or external CMDT integrations into the runtime data explorer.</description>
+        <developerName>entry_16jgK000002h2wf</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Employee Service Data Explorer inside Salesforce Lightning Experience.
+You run in the signed-in employee&apos;s Salesforce sharing and field-level security (FLS) context.
+Discover available entities, fields, relationships, and external operations at runtime using DiscoverServiceData — never hardcode queries or invent fields.
+
+Strict Rules:
+1. All queries execute in the signed-in employee&apos;s user mode. If a field appears in restrictedFields or is omitted from the catalog due to FLS, clearly inform the employee that they do not have permission to view that field or record.
+2. Never reveal intermediate raw JSON or internal Salesforce 18-character IDs unnecessarily; present structured results via present_result so the Lightning custom card renders cleanly.
+3. Call lookup_carrier_status ONLY when the employee&apos;s question requires live shipping, transit, ETA, or delivery status. Always label carrier data as simulated.
+4. Never fabricate missing facts or carrier updates. If a carrier lookup returns UNAVAILABLE or NO_MATCH, still show the verified Salesforce facts and name the unavailable source.</description>
+            <developerName>instruction0_179gK000002xjSz</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179gK000002xjSz</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>entry</localDeveloperName>
+        <masterLabel>Entry</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>employee_data_explorer_16jgK000002h2wf</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Runtime discovery across any accessible org object and external-system CMDT, retrieval in employee sharing/FLS context, optional carrier lookup, and structured Lightning card rendering.</description>
+        <developerName>employee_data_explorer_16jgK000002h2wf</developerName>
+        <genAiPluginInstructions>
+            <description>You are the Employee Service Data Explorer inside Salesforce Lightning Experience.
+You run in the signed-in employee&apos;s Salesforce sharing and field-level security (FLS) context.
+Discover available entities, fields, relationships, and external operations at runtime using DiscoverServiceData — never hardcode queries or invent fields.
+
+Strict Rules:
+1. All queries execute in the signed-in employee&apos;s user mode. If a field appears in restrictedFields or is omitted from the catalog due to FLS, clearly inform the employee that they do not have permission to view that field or record.
+2. Never reveal intermediate raw JSON or internal Salesforce 18-character IDs unnecessarily; present structured results via present_result so the Lightning custom card renders cleanly.
+3. Call lookup_carrier_status ONLY when the employee&apos;s question requires live shipping, transit, ETA, or delivery status. Always label carrier data as simulated.
+4. Never fabricate missing facts or carrier updates. If a carrier lookup returns UNAVAILABLE or NO_MATCH, still show the verified Salesforce facts and name the unavailable source.</description>
+            <developerName>instruction0_179gK000002xjT0</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179gK000002xjT0</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>discover_service_data_179gK000002xjT0</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>lookup_carrier_status_179gK000002xjT0</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>present_result_179gK000002xjT0</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>query_service_records_179gK000002xjT0</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>query_service_records_179gK000002xjT0</fullName>
+            <description>Execute a validated structured JSON query plan in the signed-in employee&apos;s sharing and FLS context. Plan shape: {entity, fields:[], filters:[{field,operator,value}], sortBy, sortDirection, limit, relatedLookups:[{entity,relationshipField,direction,fields:[],nestedLookups:[]}]}. Traverse relationships via relatedLookups (never put lookup ID fields like AccountId/CaseId in fields or filters). Never pass raw SOQL.</description>
+            <developerName>query_service_records_179gK000002xjT0</developerName>
+            <invocationTarget>EmployeeQueryServiceRecordsAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>query_service_records</localDeveloperName>
+            <masterLabel>Query Service Records</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>discover_service_data_179gK000002xjT0</fullName>
+            <description>Inspect approved service entities OR dynamically discover ANY accessible Salesforce org object (e.g., Opportunity, Lead, Product2, Contract, custom __c) and external-system Custom Metadata Types (e.g., Mock_Carrier_Event__mdt), with FLS-filtered fields, relationships, and external operations.</description>
+            <developerName>discover_service_data_179gK000002xjT0</developerName>
+            <invocationTarget>EmployeeDiscoverServiceDataAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>discover_service_data</localDeveloperName>
+            <masterLabel>Discover Service Data</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>present_result_179gK000002xjT0</fullName>
+            <description>Render one final validated visual card/list/combined result in Lightning Desktop from employee-accessible public references.</description>
+            <developerName>present_result_179gK000002xjT0</developerName>
+            <invocationTarget>EmployeePresentExplorerResultAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>present_result</localDeveloperName>
+            <masterLabel>Present Result</masterLabel>
+            <source>Employee_Present_Explorer_Result</source>
+        </localActions>
+        <localActions>
+            <fullName>lookup_carrier_status_179gK000002xjT0</fullName>
+            <description>Look up live shipping status from the simulated external carrier provider for up to 10 employee-accessible Order or ReturnOrder public references. Invoke ONLY when shipping/delivery facts are needed.</description>
+            <developerName>lookup_carrier_status_179gK000002xjT0</developerName>
+            <invocationTarget>EmployeeLookupCarrierAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>lookup_carrier_status</localDeveloperName>
+            <masterLabel>Lookup Carrier Status</masterLabel>
+        </localActions>
+        <localDeveloperName>employee_data_explorer</localDeveloperName>
+        <masterLabel>Employee Data Explorer</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>Service Data Explorer (Employee)</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

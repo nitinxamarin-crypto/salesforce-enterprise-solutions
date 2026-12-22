@@ -1,0 +1,42 @@
+{
+  "required": ["objectApiName"],
+  "unevaluatedProperties": false,
+  "properties": {
+    "objectApiName": {
+      "title": "Object API Name",
+      "description": "Any accessible Salesforce object API name.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "groupByField": {
+      "title": "Group By Field",
+      "description": "Optional groupable field for breakdown tiles.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "sumField": {
+      "title": "Sum Field",
+      "description": "Optional numeric/currency field API name to compute SUM, AVG, and MAX.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "whereClause": {
+      "title": "WHERE Clause",
+      "description": "Optional SOQL WHERE filter without the WHERE keyword.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "title": {
+      "title": "Title",
+      "description": "Concise KPI dashboard heading.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

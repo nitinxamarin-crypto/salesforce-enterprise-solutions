@@ -1,0 +1,367 @@
+<template>
+    <lightning-card title="Service Handoff &amp; Shift Review" icon-name="standard:case">
+        <div slot="actions">
+            <template if:true={hasActivePanel}>
+                <lightning-button
+                    label="Hide"
+                    variant="neutral"
+                    onclick={handleHidePanel}
+                ></lightning-button>
+            </template>
+        </div>
+
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <!-- Compact standard SLDS action bar (nothing shown until clicked) -->
+            <div class="slds-grid slds-wrap slds-gutters_xx-small slds-m-bottom_x-small">
+                <div class="slds-col slds-grow-none slds-m-bottom_xx-small">
+                    <lightning-button
+                        label="Catch Me Up"
+                        variant={briefBtnVariant}
+                        data-panel="brief"
+                        onclick={handleOpenPanel}
+                    ></lightning-button>
+                </div>
+                <div class="slds-col slds-grow-none slds-m-bottom_xx-small">
+                    <lightning-button
+                        label="Commitments &amp; Evidence"
+                        variant={evidenceBtnVariant}
+                        data-panel="evidence"
+                        onclick={handleOpenPanel}
+                    ></lightning-button>
+                </div>
+                <div class="slds-col slds-grow-none slds-m-bottom_xx-small">
+                    <lightning-button
+                        label="Check Carrier"
+                        variant={carrierBtnVariant}
+                        data-panel="carrier"
+                        onclick={handleOpenPanel}
+                    ></lightning-button>
+                </div>
+                <div class="slds-col slds-grow-none slds-m-bottom_xx-small">
+                    <lightning-button
+                        label="Policy"
+                        variant={policyBtnVariant}
+                        data-panel="policy"
+                        onclick={handleOpenPanel}
+                    ></lightning-button>
+                </div>
+                <div class="slds-col slds-grow-none slds-m-bottom_xx-small">
+                    <lightning-button
+                        label="Draft &amp; Task"
+                        variant={actBtnVariant}
+                        data-panel="act"
+                        onclick={handleOpenPanel}
+                    ></lightning-button>
+                </div>
+                <div class="slds-col slds-grow-none slds-m-bottom_xx-small">
+                    <lightning-button
+                        label="Shift Review"
+                        variant={shiftBtnVariant}
+                        data-panel="shift"
+                        onclick={handleOpenPanel}
+                    ></lightning-button>
+                </div>
+            </div>
+
+            <template if:true={isLoading}>
+                <div class="slds-is-relative slds-p-vertical_large">
+                    <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-top_small" role="alert">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <!-- PANEL 1: CATCH ME UP (ON DEMAND) -->
+            <template if:true={isBriefPanel}>
+                <div class="slds-box slds-box_x-small slds-m-top_small">
+                    <div class="slds-grid slds-wrap slds-gutters_small">
+                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                            <div class="slds-text-title_caps slds-text-color_weak">Current Owner</div>
+                            <div class="slds-text-body_regular">{brief.currentOwnerName}</div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                            <div class="slds-text-title_caps slds-text-color_weak">Transfer Boundary</div>
+                            <div class="slds-text-body_regular">{brief.transferDisplayLabel}</div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-m-bottom_x-small">
+                            <div class="slds-text-title_caps slds-text-color_weak">Customer Request &amp; Unresolved Issue</div>
+                            <div class="slds-text-body_regular">{brief.customerRequest}</div>
+                            <div class="slds-text-body_small slds-text-color_weak">{brief.unresolvedIssue}</div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-m-bottom_x-small">
+                            <div class="slds-text-title_caps slds-text-color_weak">Next Commitment</div>
+                            <div class="slds-text-body_regular">{brief.nextCommitmentSummary}</div>
+                            <div class="slds-text-body_small slds-text-color_weak">{brief.outboundEvidenceNote}</div>
+                        </div>
+                    </div>
+
+                    <div class="slds-box slds-box_xx-small slds-theme_shade slds-m-top_x-small slds-text-body_small">
+                        <strong>Handoff Boundary:</strong> {brief.transferBoundaryExplanation}
+                    </div>
+
+                    <template if:true={hasAccountCases}>
+                        <div class="slds-m-top_small">
+                            <div class="slds-text-title_caps slds-m-bottom_xx-small">Account Open Cases &amp; Commitments</div>
+                            <template for:each={brief.accountOpenCases} for:item="ac">
+                                <div key={ac.caseId} class="slds-box slds-box_xx-small slds-m-bottom_xx-small slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                    <div>
+                                        <a href="javascript:void(0);" data-id={ac.caseId} onclick={handleOpenSource} class="slds-text-link">
+                                            {ac.caseNumber} — {ac.subject}
+                                        </a>
+                                        <div class="slds-text-body_small slds-text-color_weak">
+                                            Owner: {ac.ownerName} • {ac.status} • {ac.priority}
+                                        </div>
+                                    </div>
+                                    <lightning-badge label={ac.openCommitmentBadge}></lightning-badge>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                    <template if:true={hasSuggestions}>
+                        <div class="slds-m-top_small">
+                            <div class="slds-text-title_caps slds-m-bottom_xx-small">Where Else Should I Look?</div>
+                            <template for:each={brief.whereElseToLook} for:item="sug">
+                                <div key={sug.actionCode} class="slds-box slds-box_xx-small slds-m-bottom_xx-small slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                    <div class="slds-p-right_small">
+                                        <div class="slds-text-body_small">{sug.missingFact}</div>
+                                        <div class="slds-text-body_small slds-text-color_weak">Suggested source: {sug.suggestedSource}</div>
+                                    </div>
+                                    <lightning-button
+                                        label={sug.actionLabel}
+                                        variant="neutral"
+                                        data-action={sug.actionCode}
+                                        onclick={handleSuggestionAction}
+                                    ></lightning-button>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- PANEL 2: COMMITMENTS & EVIDENCE (ON DEMAND) -->
+            <template if:true={isEvidencePanel}>
+                <div class="slds-box slds-box_x-small slds-m-top_small">
+                    <div class="slds-text-title_caps slds-m-bottom_x-small">Commitments &amp; Statements</div>
+                    <template if:true={hasCommitments}>
+                        <template for:each={commitments} for:item="cmt">
+                            <div key={cmt.id} class="slds-box slds-box_xx-small slds-m-bottom_x-small">
+                                <div class="slds-grid slds-grid_align-spread slds-m-bottom_xx-small">
+                                    <div>
+                                        <lightning-badge label={cmt.statementType} class="slds-m-right_xx-small"></lightning-badge>
+                                        <lightning-badge label={cmt.status}></lightning-badge>
+                                    </div>
+                                    <span class="slds-text-body_small">Due: <strong>{cmt.dueAtLabel}</strong></span>
+                                </div>
+                                <div class="slds-text-body_regular">{cmt.promiseSummary}</div>
+                                <div class="slds-text-body_small slds-text-color_weak">
+                                    Speaker: {cmt.speaker} → Recipient: {cmt.recipient}
+                                    <template if:true={cmt.originalDueAtLabel}> • Supersedes: {cmt.originalDueAtLabel}</template>
+                                </div>
+                                <template if:true={cmt.fulfillmentNote}>
+                                    <div class="slds-text-body_small slds-text-color_weak">Fulfillment: {cmt.fulfillmentNote}</div>
+                                </template>
+                                <div class="slds-m-top_xx-small">
+                                    <template if:true={cmt.sourceRecordId}>
+                                        <a href="javascript:void(0);" data-id={cmt.sourceRecordId} onclick={handleOpenSource} class="slds-text-link slds-m-right_small">
+                                            Open {cmt.sourceType} Source
+                                        </a>
+                                    </template>
+                                    <template if:true={cmt.fulfillmentEvidenceId}>
+                                        <a href="javascript:void(0);" data-id={cmt.fulfillmentEvidenceId} onclick={handleOpenSource} class="slds-text-link">
+                                            Open Fulfillment Evidence
+                                        </a>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+                    <template if:false={hasCommitments}>
+                        <div class="slds-text-body_small slds-text-color_weak">No indexed commitments found on this record.</div>
+                    </template>
+
+                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-top_small slds-m-bottom_x-small">
+                        <span class="slds-text-title_caps">Evidence Timeline</span>
+                        <lightning-input
+                            type="checkbox"
+                            label="Only changes since handoff"
+                            checked={onlyAfterTransfer}
+                            onchange={handleToggleAfterTransfer}
+                        ></lightning-input>
+                    </div>
+                    <template if:true={hasTimeline}>
+                        <template for:each={visibleTimeline} for:item="ev">
+                            <div key={ev.key} class="slds-box slds-box_xx-small slds-m-bottom_xx-small">
+                                <div class="slds-grid slds-grid_align-spread">
+                                    <span class="slds-text-body_small"><strong>{ev.direction} • {ev.sourceType}</strong></span>
+                                    <span class="slds-text-body_small slds-text-color_weak">{ev.displayDate}</span>
+                                </div>
+                                <div class="slds-text-body_regular">{ev.headline}</div>
+                                <div class="slds-text-body_small slds-text-color_weak">{ev.excerpt}</div>
+                                <div class="slds-grid slds-grid_align-spread slds-m-top_xx-small">
+                                    <span class="slds-text-body_small slds-text-color_weak">Actor: {ev.actor}</span>
+                                    <a href="javascript:void(0);" data-id={ev.sourceId} onclick={handleOpenSource} class="slds-text-link slds-text-body_small">Open Source</a>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+                    <template if:false={hasTimeline}>
+                        <div class="slds-text-body_small slds-text-color_weak">No evidence items in this filter window.</div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- PANEL 3: LIVE CARRIER CHECK (ON DEMAND) -->
+            <template if:true={isCarrierPanel}>
+                <div class="slds-m-top_small">
+                    <template if:true={carrierResult}>
+                        <c-shsr-shipment-card value={carrierResult}></c-shsr-shipment-card>
+                    </template>
+                </div>
+            </template>
+
+            <!-- PANEL 4: APPROVED POLICY (ON DEMAND) -->
+            <template if:true={isPolicyPanel}>
+                <div class="slds-box slds-box_x-small slds-m-top_small">
+                    <div class="slds-text-title_caps slds-m-bottom_x-small">Approved Policy Guidance</div>
+                    <template if:true={hasPolicies}>
+                        <template for:each={policies} for:item="pol">
+                            <div key={pol.recordId} class="slds-box slds-box_xx-small slds-m-bottom_xx-small">
+                                <div class="slds-grid slds-grid_align-spread">
+                                    <a href="javascript:void(0);" data-id={pol.recordId} onclick={handleOpenSource} class="slds-text-link">
+                                        {pol.policyCode} — {pol.title} (v{pol.version})
+                                    </a>
+                                    <lightning-badge label={pol.category}></lightning-badge>
+                                </div>
+                                <div class="slds-text-body_small slds-m-top_xx-small">{pol.excerpt}</div>
+                                <div class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">{pol.sourceClassification} • Effective {pol.effectiveDate}</div>
+                            </div>
+                        </template>
+                    </template>
+                    <template if:false={hasPolicies}>
+                        <div class="slds-text-body_small slds-text-color_weak">No active policies matched.</div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- PANEL 5: DRAFT & FOLLOW-UP TASK (ON DEMAND) -->
+            <template if:true={isActPanel}>
+                <div class="slds-box slds-box_x-small slds-m-top_small">
+                    <div class="slds-text-title_caps slds-m-bottom_x-small">Draft-Only Responses (No Email Sent)</div>
+                    <div class="slds-m-bottom_small">
+                        <lightning-button label="Draft Customer Reply" variant="brand" onclick={handleDraftCustomer} class="slds-m-right_x-small"></lightning-button>
+                        <lightning-button label="Internal Handoff Brief" variant="neutral" onclick={handleDraftHandoff}></lightning-button>
+                    </div>
+                    <template if:true={draftResult}>
+                        <div class="slds-box slds-box_xx-small slds-theme_shade slds-m-bottom_small">
+                            <div class="slds-grid slds-grid_align-spread slds-m-bottom_xx-small">
+                                <strong>{draftResult.subject}</strong>
+                                <lightning-badge label="Draft Only"></lightning-badge>
+                            </div>
+                            <pre class="slds-text-body_small shsr-pre">{draftResult.body}</pre>
+                            <div class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                                Guardrails: {draftGuardrailsText}
+                            </div>
+                        </div>
+                    </template>
+
+                    <div class="slds-text-title_caps slds-m-top_small slds-m-bottom_x-small">Follow-Up Task (Requires Confirmation)</div>
+                    <lightning-input label="Task Subject" value={taskSubject} onchange={handleTaskSubject} class="slds-m-bottom_x-small"></lightning-input>
+                    <lightning-input type="date" label="Due Date" value={taskDueDate} onchange={handleTaskDate} class="slds-m-bottom_x-small"></lightning-input>
+                    <lightning-textarea label="Instructions" value={taskDescription} onchange={handleTaskDesc} class="slds-m-bottom_small"></lightning-textarea>
+
+                    <template if:false={showTaskConfirm}>
+                        <lightning-button label="Review &amp; Confirm Task" variant="brand" onclick={handleRequestTaskConfirm}></lightning-button>
+                    </template>
+                    <template if:true={showTaskConfirm}>
+                        <div class="slds-box slds-box_xx-small slds-theme_warning slds-m-bottom_small">
+                            <div class="slds-text-body_regular slds-m-bottom_xx-small">
+                                Confirm creating Task <strong>{taskSubject}</strong> (Due {taskDueDate})?
+                            </div>
+                            <div class="slds-text-body_small slds-m-bottom_x-small">Idempotency Key: {computedIdempotencyKey}</div>
+                            <lightning-button label="Confirm &amp; Create Task" variant="brand" onclick={handleConfirmCreateTask} class="slds-m-right_x-small"></lightning-button>
+                            <lightning-button label="Cancel" variant="neutral" onclick={handleCancelTask}></lightning-button>
+                        </div>
+                    </template>
+
+                    <template if:true={taskResult}>
+                        <div class="slds-box slds-box_xx-small slds-theme_shade slds-m-top_x-small">
+                            <div class="slds-text-body_small slds-m-bottom_xx-small">{taskResult.message}</div>
+                            <template if:true={taskResult.taskId}>
+                                <a href="javascript:void(0);" data-id={taskResult.taskId} onclick={handleOpenSource} class="slds-text-link slds-m-right_small">Open Task</a>
+                                <lightning-button label="Retry Same Submission" variant="neutral" onclick={handleConfirmCreateTask}></lightning-button>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- PANEL 6: SHIFT REVIEW (LEAD, ON DEMAND) -->
+            <template if:true={isShiftPanel}>
+                <div class="slds-box slds-box_x-small slds-m-top_small">
+                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-end slds-m-bottom_small">
+                        <lightning-combobox
+                            label="Shift Review Scope"
+                            value={shiftScope}
+                            options={shiftScopeOptions}
+                            onchange={handleShiftScopeChange}
+                            class="slds-m-right_x-small"
+                        ></lightning-combobox>
+                        <lightning-button label="Refresh Index" variant="neutral" onclick={handleRefreshShiftReview}></lightning-button>
+                    </div>
+
+                    <template if:true={shiftReport}>
+                        <div class="slds-box slds-box_xx-small slds-theme_shade slds-m-bottom_small slds-text-body_small">
+                            <div><strong>As Of:</strong> {shiftReport.asOfLabel} ({shiftReport.timezoneSid}) • <strong>Shift End:</strong> {shiftReport.shiftEndLabel}</div>
+                            <div><strong>Scope:</strong> {shiftReport.searchedScope} • <strong>Complete:</strong> {shiftCompletenessLabel}</div>
+                        </div>
+
+                        <template if:true={hasShiftItems}>
+                            <template for:each={shiftItems} for:item="row">
+                                <div key={row.commitmentId} class="slds-box slds-box_xx-small slds-m-bottom_x-small">
+                                    <div class="slds-grid slds-grid_align-spread">
+                                        <div>
+                                            <strong>#{row.rankPosition} </strong>
+                                            <a href="javascript:void(0);" data-id={row.caseId} onclick={handleOpenSource} class="slds-text-link">
+                                                {row.caseNumber} — {row.caseSubject}
+                                            </a>
+                                        </div>
+                                        <lightning-badge label={row.dueBadge}></lightning-badge>
+                                    </div>
+                                    <div class="slds-text-body_regular slds-m-top_xx-small">{row.promiseSummary}</div>
+                                    <div class="slds-text-body_small slds-text-color_weak">
+                                        Customer: {row.customerName} ({row.accountName}) • Owner: {row.ownerName}
+                                    </div>
+                                    <div class="slds-text-body_small slds-m-top_xx-small">
+                                        <strong>Reason:</strong> {row.rankingReason}
+                                    </div>
+                                    <div class="slds-m-top_xx-small">
+                                        <template if:true={row.sourceRecordId}>
+                                            <a href="javascript:void(0);" data-id={row.sourceRecordId} onclick={handleOpenSource} class="slds-text-link slds-m-right_small slds-text-body_small">
+                                                Open {row.sourceType} Evidence
+                                            </a>
+                                        </template>
+                                        <lightning-button
+                                            label="Prepare Handoff"
+                                            variant="base"
+                                            data-caseid={row.caseId}
+                                            onclick={handlePrepareRowHandoff}
+                                        ></lightning-button>
+                                    </div>
+                                </div>
+                            </template>
+                        </template>
+                        <template if:false={hasShiftItems}>
+                            <div class="slds-text-body_small slds-text-color_weak">No outstanding commitments match this shift filter.</div>
+                        </template>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

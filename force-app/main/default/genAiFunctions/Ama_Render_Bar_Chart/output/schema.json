@@ -1,0 +1,14 @@
+{
+  "unevaluatedProperties": false,
+  "properties": {
+    "chartResult": {
+      "title": "Chart Result",
+      "description": "Visual horizontal bar chart card rendered by c/amaBarChartCard.",
+      "lightning:type": "c__amaBarChartResult",
+      "lightning:isPII": false,
+      "copilotAction:isDisplayable": true,
+      "copilotAction:isUsedByPlanner": true
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

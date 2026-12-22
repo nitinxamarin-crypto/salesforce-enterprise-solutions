@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Structured observability log for every Agentforce Explorer topic routing, action execution, guardrail check, and edge-case eval run.</description>
+    <label>Agent Interaction Log</label>
+    <nameField>
+        <displayFormat>AIL-{00000}</displayFormat>
+        <label>Interaction Log Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Agent Interaction Logs</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

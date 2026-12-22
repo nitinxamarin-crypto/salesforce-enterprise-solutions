@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Invoke the replaceable ICarrierStatusProvider server-side for an authorized Case, Order, or ReturnOrder and render c/shsrShipmentCard.</description>
+    <developerName>Shsr_Check_Carrier</developerName>
+    <invocationTarget>ShsrCheckCarrierAction</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <masterLabel>SHSR Check External Carrier Status</masterLabel>
+    <progressIndicatorMessage>Checking live external carrier scan...</progressIndicatorMessage>
+</GenAiFunction>

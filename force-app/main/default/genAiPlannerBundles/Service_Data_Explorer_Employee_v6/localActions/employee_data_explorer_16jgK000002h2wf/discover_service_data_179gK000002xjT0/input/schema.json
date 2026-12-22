@@ -1,0 +1,21 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "entityName" : {
+      "title" : "Entity Name",
+      "description" : "Optional object API name (e.g., Opportunity, Case, ReturnOrder, Order, Asset, Account, Contact, Lead, Product2, Mock_Carrier_Event__mdt, or any accessible org sObject)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "operationName" : {
+      "title" : "Operation Name",
+      "description" : "Optional external operation name (LookupCarrierStatus)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

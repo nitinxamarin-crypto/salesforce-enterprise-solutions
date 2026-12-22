@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Bot xmlns="http://soap.sforce.com/2006/04/metadata">
+    <agentDSLEnabled>true</agentDSLEnabled>
+    <agentTemplate>EmployeeCopilot__AgentforceEmployeeAgent</agentTemplate>
+    <agentType>AgentforceEmployeeAgent</agentType>
+    <botMlDomain>
+        <label>Service Handoff and Shift Review</label>
+        <name>Service_Handoff_Shift_Review</name>
+    </botMlDomain>
+    <botSource>None</botSource>
+    <description>Employee Agent for case handoff investigation, cross-system carrier verification, policy lookup, draft-only replies, confirmed idempotent tasks, and deterministic end-of-shift commitment review.</description>
+    <label>Service Handoff and Shift Review</label>
+    <logPrivateConversationData>false</logPrivateConversationData>
+    <richContentEnabled>true</richContentEnabled>
+    <sessionTimeout>0</sessionTimeout>
+    <type>InternalCopilot</type>
+</Bot>

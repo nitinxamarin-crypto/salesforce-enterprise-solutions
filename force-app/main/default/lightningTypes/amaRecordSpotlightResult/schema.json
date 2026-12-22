@@ -1,0 +1,5 @@
+{
+  "title": "AMA Record Spotlight Result",
+  "description": "Dynamic 360-degree record spotlight payload rendered by c/amaRecordSpotlightCard.",
+  "lightning:type": "@apexClassType/c__AmaRecordSpotlightResult"
+}

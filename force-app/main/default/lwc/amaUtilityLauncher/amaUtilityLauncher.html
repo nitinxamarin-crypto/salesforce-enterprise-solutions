@@ -1,0 +1,78 @@
+<template>
+    <div class="ama-chat-shell slds-grid slds-grid_vertical">
+        <!-- Chat messages area (empty until user asks a question) -->
+        <div class="ama-chat-body slds-p-around_small slds-scrollable_y">
+            <template if:false={hasMessages}>
+                <div class="slds-text-align_center slds-p-vertical_large slds-text-color_weak">
+                    <p class="slds-text-heading_small slds-m-bottom_xx-small">Ask Me Anything</p>
+                    <p class="slds-text-body_small">
+                        Ask a question about any Salesforce object (e.g., Opportunities, Cases, Accounts, Leads, Orders, Users, or custom objects). Results appear only when you ask.
+                    </p>
+                </div>
+            </template>
+
+            <template for:each={messages} for:item="msg">
+                <div key={msg.id} class="slds-m-bottom_small">
+                    <template if:true={msg.isUser}>
+                        <div class="slds-grid slds-grid_align-end">
+                            <div class="ama-bubble-user slds-p-horizontal_small slds-p-vertical_x-small slds-text-body_regular">
+                                {msg.text}
+                            </div>
+                        </div>
+                    </template>
+
+                    <template if:false={msg.isUser}>
+                        <div class="slds-box slds-box_x-small slds-theme_default">
+                            <div class="slds-text-body_small slds-m-bottom_x-small">{msg.summary}</div>
+
+                            <template if:true={msg.isTable}>
+                                <c-ama-data-table-card value={msg.payload}></c-ama-data-table-card>
+                            </template>
+                            <template if:true={msg.isKpi}>
+                                <c-ama-kpi-metrics-card value={msg.payload}></c-ama-kpi-metrics-card>
+                            </template>
+                            <template if:true={msg.isChart}>
+                                <c-ama-bar-chart-card value={msg.payload}></c-ama-bar-chart-card>
+                            </template>
+                            <template if:true={msg.isSpotlight}>
+                                <c-ama-record-spotlight-card value={msg.payload}></c-ama-record-spotlight-card>
+                            </template>
+                            <template if:true={msg.isTimeline}>
+                                <c-ama-timeline-card value={msg.payload}></c-ama-timeline-card>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <template if:true={isLoading}>
+                <div class="slds-is-relative slds-p-vertical_medium">
+                    <lightning-spinner alternative-text="Querying" size="small"></lightning-spinner>
+                </div>
+            </template>
+        </div>
+
+        <!-- Clean standard SLDS chat input bar -->
+        <div class="ama-chat-footer slds-p-around_x-small slds-border_top slds-grid slds-grid_vertical-align-center">
+            <div class="slds-col slds-grow slds-p-right_x-small">
+                <lightning-input
+                    type="text"
+                    variant="label-hidden"
+                    label="Ask a question"
+                    placeholder="Ask about any Salesforce object..."
+                    value={questionText}
+                    onchange={handleQuestionChange}
+                    onkeyup={handleKeyUp}
+                ></lightning-input>
+            </div>
+            <div class="slds-col slds-grow-none">
+                <lightning-button
+                    label="Send"
+                    variant="brand"
+                    onclick={handleSend}
+                    disabled={isSendDisabled}
+                ></lightning-button>
+            </div>
+        </div>
+    </div>
+</template>

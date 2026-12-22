@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Return / Replacement Order</label>
+    <protected>false</protected>
+    <values><field>Object_Api_Name__c</field><value xsi:type="xsd:string">ReturnOrder</value></values>
+    <values><field>Audience__c</field><value xsi:type="xsd:string">Both</value></values>
+    <values><field>Public_Ref_Field__c</field><value xsi:type="xsd:string">ReturnOrderNumber</value></values>
+    <values><field>Default_Sort_Field__c</field><value xsi:type="xsd:string">CreatedDate</value></values>
+    <values><field>Default_Sort_Direction__c</field><value xsi:type="xsd:string">DESC</value></values>
+    <values><field>Business_Description__c</field><value xsi:type="xsd:string">Return and replacement authorizations (RMAs) linking an originating support Case (CaseId) to a fulfillment/replacement Order (OrderId). CRM Status reflects authorization/dispatch state only, not live carrier delivery.</value></values>
+    <values><field>Is_Active__c</field><value xsi:type="xsd:boolean">true</value></values>
+</CustomMetadata>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>K9xR4mP2nL8vW5qT1yB7cF3jH6dG0aZ9sE4uI2oM8wQ=_1</activeVersionIdentifier>
+    <description>CRM-grounded executive Account and Case briefing template with strict anti-hallucination and PII redaction guardrails.</description>
+    <developerName>Account_Executive_Briefing</developerName>
+    <masterLabel>Account Executive Briefing</masterLabel>
+    <templateVersions>
+        <content>You are the Operations Copilot for Meridian Cloud Operations.
+Write a crisp 3-bullet executive Account Briefing and a 2-sentence empathetic customer reply using ONLY the CRM data provided below.
+Account Name: {!$Input:TargetAccount.Name}
+Account Type: {!$Input:TargetAccount.Type}
+Industry: {!$Input:TargetAccount.Industry}
+Additional Context: {!$Input:AdditionalContext}
+
+Strict Guardrails:
+1. Never invent order totals, SLA percentages, or refund approvals not explicitly present in the inputs.
+2. Mask any raw email addresses or phone numbers in the output.
+3. If data is missing, state explicitly that it is unavailable rather than guessing.</content>
+        <inputs>
+            <apiName>TargetAccount</apiName>
+            <definition>SOBJECT://Account</definition>
+            <masterLabel>Target Account</masterLabel>
+            <referenceName>Input:TargetAccount</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>AdditionalContext</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Additional Context</masterLabel>
+            <referenceName>Input:AdditionalContext</referenceName>
+            <required>false</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>K9xR4mP2nL8vW5qT1yB7cF3jH6dG0aZ9sE4uI2oM8wQ=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>
